@@ -50,6 +50,6 @@ python3 scripts/build.py --check
 python3 -m unittest discover -s scripts
 ```
 
-Commit generated files alongside their inputs. Publish a tagged release after verification, then update the pinned version in each consumer. Keep source keys stable when changing a display name. Renaming a role or removing a key requires a consumer migration.
+Commit generated files alongside their inputs. To publish, add release notes in `releases/vX.Y.Z.md` and use the commit subject `release: vX.Y.Z` on `main`. After the checks pass, GitHub Actions tags the verified commit and publishes both JSON exports. Then update the pinned version in each consumer. Keep source keys stable when changing a display name. Renaming a role or removing a key requires a consumer migration.
 
 The initial definitions and compiler come from [lanej/dotfiles at f5341fa](https://github.com/lanej/dotfiles/tree/f5341fa29fd60c9af3d0b6e3128beee595cbb664/design-system).
