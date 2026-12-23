@@ -39,11 +39,15 @@ class SageMidnightTests(unittest.TestCase):
             self.assertEqual(icon.attrib["stroke"], ink)
             self.assertEqual(icon.find("svg:path", ns).attrib["d"], mark["path"])
             self.assertEqual(group.find("svg:text", ns).attrib["fill"], ink)
-            swatches = group.findall("svg:rect", ns)
-            self.assertEqual([r.attrib["fill"] for r in swatches],
-                             [self.colors["palette"][key] for key in names])
-            self.assertEqual([r.find("svg:title", ns).text for r in swatches],
-                             [f"{name} {self.colors['palette'][key]}" for key, name in names.items()])
+            self.assertEqual(group.findall("svg:text", ns)[1].text, mark["usage"])
+            cards = group.findall("svg:g", ns)
+            self.assertEqual(len(cards), len(names))
+            for card, (key, name) in zip(cards, names.items()):
+                color = self.colors["palette"][key]
+                swatch = card.find("svg:rect", ns)
+                self.assertEqual(swatch.attrib["fill"], color)
+                self.assertEqual(swatch.find("svg:title", ns).text, f"{name} {color}")
+                self.assertEqual([label.text for label in card.findall("svg:text", ns)], [name, color])
 
     def test_deep_pairs_have_distinct_roles_and_contrast(self):
         palette = self.colors["palette"]

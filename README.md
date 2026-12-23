@@ -2,17 +2,7 @@
 
 Sage Midnight is a dark color system for code, terminals, and long-form reading. It takes its five color families from an evening on the Northern California coast.
 
-![The 32 Sage Midnight color swatches arranged in five families, in the order listed below.](design-system/generated/palette.svg)
-
-## Palette
-
-| Family | Colors | Typical use |
-| --- | --- | --- |
-| Redwood Shade | Midnight, Shadow, Pine, Fir, Spruce, Juniper, Laurel, Moss | Surfaces, selections, borders |
-| Bay Fog | Flint, Smoke, Stone, Silver, Ash, Mist, Snow | Comments, annotations, reading text |
-| Understory | Teal, Deep Teal, Sage, Lichen, Fern | Members, numbers, keywords, strings, success |
-| Pacific Dusk | Cyan, Deep Cyan, Blue, Deep Blue, Periwinkle, Deep Periwinkle, Slate, Lavender | Calls, constants, types, modules, focus |
-| Campfire | Amber, Copper, Rose, Blush | Warnings, attention, errors, search |
+![Sage Midnight palette library. All 32 swatches show their names and hex values, grouped into Redwood Shade, Bay Fog, Understory, Pacific Dusk, and Campfire.](design-system/generated/palette.svg)
 
 [Explore the swatches](https://lanej.io/sage-midnight/) · [Find a role](https://lanej.io/dotfiles/design-system/tokens/)
 
@@ -44,7 +34,7 @@ For example, read the color of a constant from the release checkout with `jq -r 
 
 ## Develop
 
-Use Python 3.11 or later. The compiler uses only the standard library. Edit the TOML definitions or compiler here, then regenerate the exports and README palette preview and run the checks.
+Use Python 3.11 or later. The compiler uses only the standard library. Edit the TOML definitions or compiler here, then regenerate the exports and README palette gallery and run the checks.
 
 ```sh
 python3 scripts/build.py

@@ -12,49 +12,70 @@ SOURCE = Path(__file__).resolve().parents[1] / "design-system"
 
 
 def palette_preview(colors, glyphs):
-    """Draw the five families in palette-name order for the README."""
+    """Draw the named swatch library in family order for the README."""
     palette = colors["palette"]
     groups = list(colors["palette_names"].items())
     if glyphs.keys() != colors["palette_names"].keys():
         raise ValueError("Palette glyphs must cover all color families.")
-    width, height, padding, gap = 900, 172, 20, 14
+    width, padding = 800, 24
+    column_gap, row_gap, family_gap = 14, 12, 26
+    header_height, swatch_height, card_height = 40, 64, 105
+
+    def columns(names):
+        return len(names) if len(names) == 5 else min(4, len(names))
+
+    def rows(names):
+        count = columns(names)
+        return (len(names) + count - 1) // count
+
+    def section_height(names):
+        count = rows(names)
+        return header_height + count * card_height + (count - 1) * row_gap
+
+    height = (2 * padding + sum(section_height(names) for _, names in groups)
+              + family_gap * (len(groups) - 1))
+    description = "; ".join(
+        f"{family}: " + ", ".join(f"{name} {palette[key]}" for key, name in names.items())
+        for family, names in groups
+    )
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}"',
         f'     width="{width}" height="{height}" role="img" aria-labelledby="title description">',
-        '  <title id="title">Sage Midnight palette</title>',
-        '  <desc id="description">32 colors in five families: ' +
-        escape(", ".join(family for family, _ in groups)) + '.</desc>',
-        f'  <rect width="{width}" height="{height}" rx="10" fill="{palette["charcoal"]}"/>',
-        f'  <g fill="{palette["text"]}" font-family="system-ui, sans-serif" font-size="16" font-weight="600">',
+        '  <title id="title">Sage Midnight color library</title>',
+        f'  <desc id="description">{escape(description)}.</desc>',
+        f'  <rect width="{width}" height="{height}" rx="12" fill="{palette["charcoal"]}"/>',
+        f'  <g fill="{palette["text"]}" font-family="system-ui, sans-serif">',
     ]
-    for y, row in ((18, groups[:2]), (92, groups[2:])):
-        # Share the available width proportionally, using an equal swatch
-        # width within each row while retaining a gap between families.
-        swatch_width = (width - 2 * padding - gap * (len(row) - 1)) / sum(
-            len(names) for _, names in row
-        )
-        x = padding
-        for family, names in row:
-            parts.append(f'    <g aria-label="{escape(family, quote=True)}">')
-            mark = glyphs[family]
-            ink = palette[mark["ink"]]
+    y = padding
+    for family, names in groups:
+        mark = glyphs[family]
+        ink = palette[mark["ink"]]
+        count = columns(names)
+        swatch_width = (width - 2 * padding - (count - 1) * column_gap) / count
+        parts.extend([
+            f'    <g aria-label="{escape(family, quote=True)}">',
+            f'      <svg x="{padding}" y="{y}" width="26" height="26" viewBox="0 0 24 24"',
+            f'           fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"',
+            f'           aria-hidden="true"><path d="{escape(mark["path"], quote=True)}"/></svg>',
+            f'      <text x="{padding + 36}" y="{y + 20}" fill="{ink}" font-size="22" font-weight="650">{escape(family)}</text>',
+            f'      <text x="{width - padding}" y="{y + 20}" text-anchor="end" fill="{palette["muted"]}" font-size="14">{escape(mark["usage"])}</text>',
+        ])
+        for index, (key, name) in enumerate(names.items()):
+            color = palette[key]
+            x = padding + (index % count) * (swatch_width + column_gap)
+            top = y + header_height + (index // count) * (card_height + row_gap)
             parts.extend([
-                f'      <svg x="{x:.3f}" y="{y - 1}" width="20" height="20" viewBox="0 0 24 24"',
-                f'           fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"',
-                f'           aria-hidden="true"><path d="{escape(mark["path"], quote=True)}"/></svg>',
-                f'      <text x="{x + 26:.3f}" y="{y + 13}" fill="{ink}">{escape(family)}</text>',
+                '      <g>',
+                f'        <rect x="{x:.3f}" y="{top}" width="{swatch_width:.3f}" height="{swatch_height}"',
+                f'              rx="5" fill="{color}" stroke="{palette["border"]}" stroke-opacity=".55">',
+                f'          <title>{escape(name)} {color}</title>',
+                '        </rect>',
+                f'        <text x="{x:.3f}" y="{top + swatch_height + 19}" fill="{palette["snow"]}" font-size="17" font-weight="600">{escape(name)}</text>',
+                f'        <text x="{x:.3f}" y="{top + swatch_height + 37}" fill="{palette["muted"]}" font-family="ui-monospace, monospace" font-size="14">{color}</text>',
+                '      </g>',
             ])
-            for key, name in names.items():
-                color = palette[key]
-                parts.extend([
-                    f'      <rect x="{x + .5:.3f}" y="{y + 23}" width="{swatch_width - 1:.3f}"',
-                    f'            height="39" rx="2" fill="{color}" stroke="{palette["border"]}" stroke-opacity=".38">',
-                    f'        <title>{escape(name)} {color}</title>',
-                    '      </rect>',
-                ])
-                x += swatch_width
-            x += gap
-            parts.append('    </g>')
+        parts.append('    </g>')
+        y += section_height(names) + family_gap
     parts.extend(['  </g>', '</svg>'])
     return "\n".join(parts) + "\n"
 
