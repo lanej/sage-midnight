@@ -23,14 +23,37 @@ The [generator](scripts/theme_palette_variants.py) converts each base to OKLCH, 
 
 ## Use a release
 
-Pin a [release](https://github.com/lanej/sage-midnight/releases) and consume the checked-in JSON. Applications can build and run offline. The first release is `v0.1.0`.
+Pin a [release](https://github.com/lanej/sage-midnight/releases) and consume its generated files. Applications can build and run offline.
 
-- [colors.json](design-system/generated/colors.json) contains the 32 swatches, ordered names, semantic roles, component styles, and a separate 16-slot ANSI mapping.
-- [tokens.json](design-system/generated/tokens.json) contains presentation tokens and semantic states with their glyphs, ASCII fallbacks, emphasis, and color roles.
+- [sage-midnight.css](design-system/generated/sage-midnight.css) exposes CSS variables for every swatch, semantic role and ANSI slot. An opt-in HTML theme supplies basic surface, text, link, selection and focus styles.
+- [colors.toml](design-system/generated/colors.toml) and [colors.json](design-system/generated/colors.json) contain the same resolved palette, ordered names, semantic roles, component styles and ANSI mapping.
+- [tokens.json](design-system/generated/tokens.json) contains presentation tokens and semantic states with their glyphs, ASCII fallbacks, emphasis and color roles.
+- [Native themes](design-system/generated/native) include Kitty, Neovim, Zellij, Atuin, btop, eza, fzf, Skim, Glow, Delta, bat, Pi, Lumis, Mermaid, Chrome, Claude Code and Codex CLI. Download the native ZIP from the release or copy individual files. See [native usage](docs/native.md).
 
-For example, read the color of a constant from the release checkout with `jq -r '.roles["syntax.constant"]' design-system/generated/colors.json`.
+### HTML
 
-[Dotfiles](https://github.com/lanej/dotfiles) uses the compiler and definitions to build native themes. [Charmed](https://github.com/lanej/charmed) generates Go bindings. [lanej.io](https://github.com/lanej/lanej.github.com) generates CSS and the palette page. Each project owns its rendering and integration tests.
+Save the released stylesheet alongside your page. Use the optional `data-sage-midnight` attribute for base colors, or import the variables and retain your own presentation.
+
+```html
+<link rel="stylesheet" href="sage-midnight.css">
+<main data-sage-midnight>
+  <p style="color: var(--sage-role-text-strong)">Sage Midnight</p>
+  <code style="color: var(--sage-role-syntax-constant)">42</code>
+</main>
+```
+
+Use `--sage-color-deep-blue` to address the named swatch, `--sage-palette-blue-variant` for its stable source key, and `--sage-role-syntax-constant` for its semantic use.
+
+### TOML
+
+```toml
+[roles]
+"syntax.constant" = "#6FA3DC"
+```
+
+The generated TOML preserves literal dotted role keys. For example, parse with Python's `tomllib` and access `data["roles"]["syntax.constant"]`.
+
+[Dotfiles](https://github.com/lanej/dotfiles) pins the native artifact compatibility profile and retains installation and personal configuration. [Charmed](https://github.com/lanej/charmed) generates Go bindings. [lanej.io](https://github.com/lanej/lanej.github.com) consumes the CSS and palette metadata. Each project owns its integration tests.
 
 ## Develop
 
@@ -42,6 +65,6 @@ python3 scripts/build.py --check
 python3 -m unittest discover -s scripts
 ```
 
-Commit generated files alongside their inputs. To publish, add release notes in `releases/vX.Y.Z.md` and use the commit subject `release: vX.Y.Z` on `main`. After the checks pass, GitHub Actions tags the verified commit and publishes both JSON exports. Then update the pinned version in each consumer. Keep source keys stable when changing a display name. Renaming a role or removing a key requires a consumer migration.
+Commit generated files alongside their inputs. To publish, add release notes in `releases/vX.Y.Z.md` and use the commit subject `release: vX.Y.Z` on `main`. After the checks pass, GitHub Actions tags the verified commit and publishes the JSON, TOML, CSS, palette graphic and native ZIP. Then update the pinned version in each consumer. Keep source keys stable when changing a display name. Renaming a role or removing a key requires a consumer migration.
 
 The initial definitions and compiler come from [lanej/dotfiles at f5341fa](https://github.com/lanej/dotfiles/tree/f5341fa29fd60c9af3d0b6e3128beee595cbb664/design-system).

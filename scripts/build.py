@@ -7,6 +7,8 @@ from html import escape
 from pathlib import Path
 
 from sage_core import compile_system, read
+from sage_native import render_native
+from portable_formats import css_export, toml_export
 
 SOURCE = Path(__file__).resolve().parents[1] / "design-system"
 
@@ -88,9 +90,17 @@ def exports(source):
         del token["consumers"]
     tokens = {"theme": "sage", "symbols": "unicode",
               "presentation": presentation, "semantic_states": system.states}
-    return {"colors.json": json.dumps(system.colors, indent=2) + "\n",
-            "tokens.json": json.dumps(tokens, indent=2, ensure_ascii=False) + "\n",
-            "palette.svg": palette_preview(system.colors, read(source / "palette-glyphs.toml"))}
+    outputs = {"colors.json": json.dumps(system.colors, indent=2) + "\n",
+               "tokens.json": json.dumps(tokens, indent=2, ensure_ascii=False) + "\n",
+               "colors.toml": toml_export(system.colors),
+               "sage-midnight.css": css_export(system.colors),
+               "palette.svg": palette_preview(system.colors, read(source / "palette-glyphs.toml"))}
+    # The public profile uses portable Sage names; the legacy profile preserves
+    # existing dotfiles identifiers and byte-for-byte native compatibility.
+    for prefix, profile in (("native", "sage-midnight"), ("compat/dotfiles", "dotfiles")):
+        native = render_native(source, compile_system(source, "sage"), profile=profile)
+        outputs.update({f"{prefix}/{name}": content for name, content in native.items()})
+    return outputs
 
 
 def main():
@@ -106,6 +116,7 @@ def main():
             if not path.is_file() or path.read_bytes() != content.encode():
                 parser.exit(1, f"Stale {name}. Run python3 scripts/build.py.\n")
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content.encode())
 
 

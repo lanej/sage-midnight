@@ -1,7 +1,10 @@
+import json
+import re
+import tomllib
 import unittest
 import xml.etree.ElementTree as ET
 
-from build import SOURCE, palette_preview
+from build import SOURCE, exports, palette_preview
 from sage_core import compile_system, read, resolve
 from theme_palette_variants import contrast, expand_palette_variants, palette_names
 from theme_semantic_matrix import validate_matrix
@@ -48,6 +51,31 @@ class SageMidnightTests(unittest.TestCase):
                 self.assertEqual(swatch.attrib["fill"], color)
                 self.assertEqual(swatch.find("svg:title", ns).text, f"{name} {color}")
                 self.assertEqual([label.text for label in card.findall("svg:text", ns)], [name, color])
+
+    def test_portable_formats_agree_with_resolved_json(self):
+        files = exports(SOURCE)
+        self.assertEqual(tomllib.loads(files["colors.toml"]), json.loads(files["colors.json"]))
+        properties = dict(re.findall(r"^  (--sage-[a-z0-9-]+): (.+);$", files["sage-midnight.css"], re.M))
+        for key, value in self.colors["roles"].items():
+            self.assertEqual(properties["--sage-role-" + key.replace(".", "-").replace("_", "-")], value)
+        for names in self.colors["palette_names"].values():
+            for key, name in names.items():
+                alias = properties["--sage-color-" + name.lower().replace(" ", "-")]
+                self.assertEqual(properties[alias.removeprefix("var(").removesuffix(")")],
+                                 self.colors["palette"][key])
+
+    def test_native_artifacts_use_same_palette_and_compatible_names(self):
+        files = exports(SOURCE)
+        for path, name in (("native/", "sage-midnight"), ("compat/dotfiles/", "dotfiles")):
+            kitty = dict(line.split(maxsplit=1) for line in files[path + "kitty.conf"].splitlines()
+                         if line and not line.startswith("#"))
+            self.assertEqual(kitty["background"], self.colors["roles"]["surface"])
+            self.assertEqual([kitty[f"color{i}"] for i in range(16)], self.colors["ansi"])
+            self.assertEqual(tomllib.loads(files[path + "atuin.toml"])["theme"]["name"], name)
+            self.assertEqual(json.loads(files[path + "pi.json"])["name"], name)
+            self.assertIn(f"    {name} {{", files[path + "zellij.kdl"])
+            self.assertEqual(json.loads(files[path + "terminal-ui.json"])["roles"], self.colors["roles"])
+        self.assertIn("vim.g.colors_name", files["native/colors/sage-midnight.lua"])
 
     def test_deep_pairs_have_distinct_roles_and_contrast(self):
         palette = self.colors["palette"]

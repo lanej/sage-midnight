@@ -1,0 +1,26 @@
+# Native theme artifacts
+
+All files in [native](../design-system/generated/native) are generated from the resolved Sage Midnight system. They are appearance data or configuration fragments. Use the application's own installation and configuration procedure.
+
+| Application | Artifact | Use |
+| --- | --- | --- |
+| Kitty | `kitty.conf` | Include from kitty.conf |
+| Neovim | `colors/sage-midnight.lua` | Copy into a runtimepath colors directory and select `colorscheme sage-midnight` |
+| Neovim integration | `neovim.lua`, `lualine.lua` | Lua data tables for UI and statusline consumers |
+| Zellij | `zellij.kdl` | Place in the themes directory and select `sage-midnight` |
+| Atuin | `atuin.toml` | Store as a named theme and select it |
+| btop | `btop.theme` | Place in the themes directory |
+| eza | `eza.yml` | Use as theme.yml in the eza configuration directory |
+| fzf / Skim | `fzf.txt`, `skim.txt`, `skim-5.txt` | Pass the matching native color options (Skim 5 uses the theme string) |
+| jq | `jq-colors.txt` | Read into JQ_COLORS |
+| Glow | `glow.json` | Select with --style |
+| bat / Delta | `sage-midnight-bat.tmTheme`, `delta.gitconfig` | Install and cache the TextMate theme with bat, include the Delta feature and select sage-midnight |
+| Codex CLI | `sage-midnight.tmTheme` | Install as a custom TextMate theme |
+| Claude Code | `sage-midnight.json` | Install as a custom interface theme |
+| Chrome | `chrome-sage-midnight/manifest.json` | Load the containing directory as an unpacked theme |
+| Mermaid | `sage-midnight.mermaid.json` | Merge the appearance configuration with the renderer's own configuration |
+| Pi / Lumis | `pi.json`, `lumis.json` | Native theme JSON |
+| X11 | `Xresources` | Merge these color definitions with existing X resources |
+| Terminal UI | `terminal-ui.json`, `terminal-ui.lua` | Resolved roles, colors and state symbols for integrations |
+
+The checked-in `compat/dotfiles` profile uses historical dotfiles identifiers and formatting. It deliberately keeps the existing assets compatible with the current installation and review tooling. Dotfiles maintains its shell initialization, terminal layouts, patches, tool options and native regression fixtures. The public profile can evolve independently of machine configuration.
