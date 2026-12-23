@@ -6,15 +6,17 @@ import json
 from html import escape
 from pathlib import Path
 
-from sage_core import compile_system
+from sage_core import compile_system, read
 
 SOURCE = Path(__file__).resolve().parents[1] / "design-system"
 
 
-def palette_preview(colors):
+def palette_preview(colors, glyphs):
     """Draw the five families in palette-name order for the README."""
     palette = colors["palette"]
     groups = list(colors["palette_names"].items())
+    if glyphs.keys() != colors["palette_names"].keys():
+        raise ValueError("Palette glyphs must cover all color families.")
     width, height, padding, gap = 900, 172, 20, 14
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}"',
@@ -34,7 +36,14 @@ def palette_preview(colors):
         x = padding
         for family, names in row:
             parts.append(f'    <g aria-label="{escape(family, quote=True)}">')
-            parts.append(f'      <text x="{x:.3f}" y="{y + 13}">{escape(family)}</text>')
+            mark = glyphs[family]
+            ink = palette[mark["ink"]]
+            parts.extend([
+                f'      <svg x="{x:.3f}" y="{y - 1}" width="20" height="20" viewBox="0 0 24 24"',
+                f'           fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"',
+                f'           aria-hidden="true"><path d="{escape(mark["path"], quote=True)}"/></svg>',
+                f'      <text x="{x + 26:.3f}" y="{y + 13}" fill="{ink}">{escape(family)}</text>',
+            ])
             for key, name in names.items():
                 color = palette[key]
                 parts.extend([
@@ -60,7 +69,7 @@ def exports(source):
               "presentation": presentation, "semantic_states": system.states}
     return {"colors.json": json.dumps(system.colors, indent=2) + "\n",
             "tokens.json": json.dumps(tokens, indent=2, ensure_ascii=False) + "\n",
-            "palette.svg": palette_preview(system.colors)}
+            "palette.svg": palette_preview(system.colors, read(source / "palette-glyphs.toml"))}
 
 
 def main():

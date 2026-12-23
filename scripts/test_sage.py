@@ -27,11 +27,18 @@ class SageMidnightTests(unittest.TestCase):
 
     def test_readme_preview_preserves_family_order_and_swatches(self):
         ns = {"svg": "http://www.w3.org/2000/svg"}
-        svg = ET.fromstring(palette_preview(self.colors))
+        glyphs = read(SOURCE / "palette-glyphs.toml")
+        svg = ET.fromstring(palette_preview(self.colors, glyphs))
         groups = svg.findall("./svg:g/svg:g", ns)
         self.assertEqual([g.find("svg:text", ns).text for g in groups],
                          list(self.colors["palette_names"]))
-        for group, names in zip(groups, self.colors["palette_names"].values()):
+        for group, (family, names) in zip(groups, self.colors["palette_names"].items()):
+            mark = glyphs[family]
+            ink = self.colors["palette"][mark["ink"]]
+            icon = group.find("svg:svg", ns)
+            self.assertEqual(icon.attrib["stroke"], ink)
+            self.assertEqual(icon.find("svg:path", ns).attrib["d"], mark["path"])
+            self.assertEqual(group.find("svg:text", ns).attrib["fill"], ink)
             swatches = group.findall("svg:rect", ns)
             self.assertEqual([r.attrib["fill"] for r in swatches],
                              [self.colors["palette"][key] for key in names])
