@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 172"
+     width="900" height="172" role="img" aria-labelledby="title description">
+  <title id="title">Sage Midnight palette</title>
+  <desc id="description">32 colors in five families: Redwood Shade, Bay Fog, Understory, Pacific Dusk, Campfire.</desc>
+  <rect width="900" height="172" rx="10" fill="#0D1513"/>
+  <g fill="#D7DFD9" font-family="system-ui, sans-serif" font-size="16" font-weight="600">
+    <g aria-label="Redwood Shade">
+      <text x="20.000" y="31">Redwood Shade</text>
+      <rect x="20.500" y="41" width="55.400"
+            height="39" rx="2" fill="#0D1513" stroke="#6B8575" stroke-opacity=".38">
+        <title>Midnight #0D1513</title>
+      </rect>
+      <rect x="76.900" y="41" width="55.400"
+            height="39" rx="2" fill="#121D18" stroke="#6B8575" stroke-opacity=".38">
+        <title>Shadow #121D18</title>
+      </rect>
+      <rect x="133.300" y="41" width="55.400"
+            height="39" rx="2" fill="#17231E" stroke="#6B8575" stroke-opacity=".38">
+        <title>Pine #17231E</title>
+      </rect>
+      <rect x="189.700" y="41" width="55.400"
+            height="39" rx="2" fill="#1C2B23" stroke="#6B8575" stroke-opacity=".38">
+        <title>Fir #1C2B23</title>
+      </rect>
+      <rect x="246.100" y="41" width="55.400"
+            height="39" rx="2" fill="#26352D" stroke="#6B8575" stroke-opacity=".38">
+        <title>Spruce #26352D</title>
+      </rect>
+      <rect x="302.500" y="41" width="55.400"
+            height="39" rx="2" fill="#2A4034" stroke="#6B8575" stroke-opacity=".38">
+        <title>Juniper #2A4034</title>
+      </rect>
+      <rect x="358.900" y="41" width="55.400"
+            height="39" rx="2" fill="#35493E" stroke="#6B8575" stroke-opacity=".38">
+        <title>Laurel #35493E</title>
+      </rect>
+      <rect x="415.300" y="41" width="55.400"
+            height="39" rx="2" fill="#6B8575" stroke="#6B8575" stroke-opacity=".38">
+        <title>Moss #6B8575</title>
+      </rect>
+    </g>
+    <g aria-label="Bay Fog">
+      <text x="485.200" y="31">Bay Fog</text>
+      <rect x="485.700" y="41" width="55.400"
+            height="39" rx="2" fill="#909F95" stroke="#6B8575" stroke-opacity=".38">
+        <title>Flint #909F95</title>
+      </rect>
+      <rect x="542.100" y="41" width="55.400"
+            height="39" rx="2" fill="#9CAB9F" stroke="#6B8575" stroke-opacity=".38">
+        <title>Smoke #9CAB9F</title>
+      </rect>
+      <rect x="598.500" y="41" width="55.400"
+            height="39" rx="2" fill="#A3B1A7" stroke="#6B8575" stroke-opacity=".38">
+        <title>Stone #A3B1A7</title>
+      </rect>
+      <rect x="654.900" y="41" width="55.400"
+            height="39" rx="2" fill="#B1B1B1" stroke="#6B8575" stroke-opacity=".38">
+        <title>Silver #B1B1B1</title>
+      </rect>
+      <rect x="711.300" y="41" width="55.400"
+            height="39" rx="2" fill="#B2BDB5" stroke="#6B8575" stroke-opacity=".38">
+        <title>Ash #B2BDB5</title>
+      </rect>
+      <rect x="767.700" y="41" width="55.400"
+            height="39" rx="2" fill="#D7DFD9" stroke="#6B8575" stroke-opacity=".38">
+        <title>Mist #D7DFD9</title>
+      </rect>
+      <rect x="824.100" y="41" width="55.400"
+            height="39" rx="2" fill="#EEF1EE" stroke="#6B8575" stroke-opacity=".38">
+        <title>Snow #EEF1EE</title>
+      </rect>
+    </g>
+    <g aria-label="Understory">
+      <text x="20.000" y="105">Understory</text>
+      <rect x="20.500" y="115" width="47.941"
+            height="39" rx="2" fill="#8FB9A8" stroke="#6B8575" stroke-opacity=".38">
+        <title>Teal #8FB9A8</title>
+      </rect>
+      <rect x="69.441" y="115" width="47.941"
+            height="39" rx="2" fill="#52B096" stroke="#6B8575" stroke-opacity=".38">
+        <title>Deep Teal #52B096</title>
+      </rect>
+      <rect x="118.382" y="115" width="47.941"
+            height="39" rx="2" fill="#ACC8B7" stroke="#6B8575" stroke-opacity=".38">
+        <title>Sage #ACC8B7</title>
+      </rect>
+      <rect x="167.324" y="115" width="47.941"
+            height="39" rx="2" fill="#B7CB91" stroke="#6B8575" stroke-opacity=".38">
+        <title>Lichen #B7CB91</title>
+      </rect>
+      <rect x="216.265" y="115" width="47.941"
+            height="39" rx="2" fill="#A6CD82" stroke="#6B8575" stroke-opacity=".38">
+        <title>Fern #A6CD82</title>
+      </rect>
+    </g>
+    <g aria-label="Pacific Dusk">
+      <text x="278.706" y="105">Pacific Dusk</text>
+      <rect x="279.206" y="115" width="47.941"
+            height="39" rx="2" fill="#8CC5CC" stroke="#6B8575" stroke-opacity=".38">
+        <title>Cyan #8CC5CC</title>
+      </rect>
+      <rect x="328.147" y="115" width="47.941"
+            height="39" rx="2" fill="#44B9CC" stroke="#6B8575" stroke-opacity=".38">
+        <title>Deep Cyan #44B9CC</title>
+      </rect>
+      <rect x="377.088" y="115" width="47.941"
+            height="39" rx="2" fill="#95B5D3" stroke="#6B8575" stroke-opacity=".38">
+        <title>Blue #95B5D3</title>
+      </rect>
+      <rect x="426.029" y="115" width="47.941"
+            height="39" rx="2" fill="#6FA3DC" stroke="#6B8575" stroke-opacity=".38">
+        <title>Deep Blue #6FA3DC</title>
+      </rect>
+      <rect x="474.971" y="115" width="47.941"
+            height="39" rx="2" fill="#B7BDE3" stroke="#6B8575" stroke-opacity=".38">
+        <title>Periwinkle #B7BDE3</title>
+      </rect>
+      <rect x="523.912" y="115" width="47.941"
+            height="39" rx="2" fill="#A4A5EB" stroke="#6B8575" stroke-opacity=".38">
+        <title>Deep Periwinkle #A4A5EB</title>
+      </rect>
+      <rect x="572.853" y="115" width="47.941"
+            height="39" rx="2" fill="#8EA3BB" stroke="#6B8575" stroke-opacity=".38">
+        <title>Slate #8EA3BB</title>
+      </rect>
+      <rect x="621.794" y="115" width="47.941"
+            height="39" rx="2" fill="#C4B2D9" stroke="#6B8575" stroke-opacity=".38">
+        <title>Lavender #C4B2D9</title>
+      </rect>
+    </g>
+    <g aria-label="Campfire">
+      <text x="684.235" y="105">Campfire</text>
+      <rect x="684.735" y="115" width="47.941"
+            height="39" rx="2" fill="#E8C88B" stroke="#6B8575" stroke-opacity=".38">
+        <title>Amber #E8C88B</title>
+      </rect>
+      <rect x="733.676" y="115" width="47.941"
+            height="39" rx="2" fill="#DDA783" stroke="#6B8575" stroke-opacity=".38">
+        <title>Copper #DDA783</title>
+      </rect>
+      <rect x="782.618" y="115" width="47.941"
+            height="39" rx="2" fill="#F18C96" stroke="#6B8575" stroke-opacity=".38">
+        <title>Rose #F18C96</title>
+      </rect>
+      <rect x="831.559" y="115" width="47.941"
+            height="39" rx="2" fill="#D89DAE" stroke="#6B8575" stroke-opacity=".38">
+        <title>Blush #D89DAE</title>
+      </rect>
+    </g>
+  </g>
+</svg>

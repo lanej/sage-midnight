@@ -2,7 +2,7 @@
 
 Sage Midnight is a dark color system for code, terminals, and long-form reading. It takes its five color families from an evening on the Northern California coast.
 
-A swatch has a name. A role says where to use it. For example, **Deep Blue** is `#6FA3DC` and `syntax.constant` uses it. Use names when discussing color and roles when building an interface.
+![The 32 Sage Midnight color swatches arranged in five families, in the order listed below.](design-system/generated/palette.svg)
 
 ## Palette
 
@@ -15,6 +15,8 @@ A swatch has a name. A role says where to use it. For example, **Deep Blue** is 
 | Campfire | Amber, Copper, Rose, Blush | Warnings, attention, errors, search |
 
 [Explore the swatches](https://lanej.io/sage-midnight/) · [Find a role](https://lanej.io/dotfiles/design-system/tokens/)
+
+A swatch has a name. A role says where to use it. For example, **Deep Blue** is `#6FA3DC` and `syntax.constant` uses it. Use names when discussing color and roles when building an interface.
 
 ## How the colors work
 
@@ -42,7 +44,7 @@ For example, read the color of a constant from the release checkout with `jq -r 
 
 ## Develop
 
-Use Python 3.11 or later. The compiler uses only the standard library. Edit the TOML definitions or compiler here, then regenerate the exports and run the checks.
+Use Python 3.11 or later. The compiler uses only the standard library. Edit the TOML definitions or compiler here, then regenerate the exports and README palette preview and run the checks.
 
 ```sh
 python3 scripts/build.py

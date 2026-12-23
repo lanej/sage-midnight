@@ -1,6 +1,7 @@
 import unittest
+import xml.etree.ElementTree as ET
 
-from build import SOURCE
+from build import SOURCE, palette_preview
 from sage_core import compile_system, read, resolve
 from theme_palette_variants import contrast, expand_palette_variants, palette_names
 from theme_semantic_matrix import validate_matrix
@@ -23,6 +24,19 @@ class SageMidnightTests(unittest.TestCase):
         self.assertEqual(len(self.colors["ansi"]), 16)
         self.assertEqual(self.colors["ansi"][0], "#17231E")
         self.assertEqual(self.colors["ansi"][15], "#EEF1EE")
+
+    def test_readme_preview_preserves_family_order_and_swatches(self):
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+        svg = ET.fromstring(palette_preview(self.colors))
+        groups = svg.findall("./svg:g/svg:g", ns)
+        self.assertEqual([g.find("svg:text", ns).text for g in groups],
+                         list(self.colors["palette_names"]))
+        for group, names in zip(groups, self.colors["palette_names"].values()):
+            swatches = group.findall("svg:rect", ns)
+            self.assertEqual([r.attrib["fill"] for r in swatches],
+                             [self.colors["palette"][key] for key in names])
+            self.assertEqual([r.find("svg:title", ns).text for r in swatches],
+                             [f"{name} {self.colors['palette'][key]}" for key, name in names.items()])
 
     def test_deep_pairs_have_distinct_roles_and_contrast(self):
         palette = self.colors["palette"]
