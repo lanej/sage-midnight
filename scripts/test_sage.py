@@ -52,6 +52,24 @@ class SageMidnightTests(unittest.TestCase):
                 self.assertEqual(swatch.find("svg:title", ns).text, f"{name} {color}")
                 self.assertEqual([label.text for label in card.findall("svg:text", ns)], [name, color])
 
+    def test_mobile_gallery_and_brand_glyphs_match_the_palette(self):
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+        glyphs = read(SOURCE / "palette-glyphs.toml")
+        gallery = ET.fromstring(exports(SOURCE)["palette-mobile.svg"])
+        groups = gallery.findall("svg:g", ns)
+        for group, (family, names) in zip(groups, self.colors["palette_names"].items(), strict=True):
+            mark = glyphs[family]
+            self.assertEqual(group.attrib["aria-label"], family)
+            slug = family.lower().replace(" ", "-")
+            icon = ET.parse(SOURCE.parent / "brand/families" / f"{slug}.svg").getroot()
+            for symbol in (icon, group.find("svg:svg", ns)):
+                self.assertEqual(symbol.attrib["stroke"], self.colors["palette"][mark["ink"]])
+                self.assertEqual(symbol.find("svg:path", ns).attrib["d"], mark["path"])
+            for card, (key, name) in zip(group.findall("svg:g", ns), names.items(), strict=True):
+                color = self.colors["palette"][key]
+                self.assertEqual(card.find("svg:rect", ns).attrib["fill"], color)
+                self.assertEqual([label.text for label in card.findall("svg:text", ns)], [name, color])
+
     def test_portable_formats_agree_with_resolved_json(self):
         files = exports(SOURCE)
         self.assertEqual(tomllib.loads(files["colors.toml"]), json.loads(files["colors.json"]))
