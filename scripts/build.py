@@ -82,6 +82,60 @@ def palette_preview(colors, glyphs):
     return "\n".join(parts) + "\n"
 
 
+def mobile_palette_preview(colors, glyphs):
+    """Keep each label legible when GitHub displays a narrow README."""
+    palette = colors["palette"]
+    groups = colors["palette_names"]
+    y = 12
+    parts = []
+    for family, names in groups.items():
+        mark = glyphs[family]
+        ink = palette[mark["ink"]]
+        if parts:
+            parts.append(f'  <path d="M12 {y + 2}H348" stroke="{palette["statusline_directory"]}"/>')
+            y += 17
+        parts.extend([
+            f'  <g aria-label="{escape(family)}">',
+            f'    <svg x="11" y="{y}" width="21" height="21" viewBox="0 0 24 24" fill="none" '
+            f'stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="{escape(mark["path"])}"/></svg>',
+            f'    <text x="38" y="{y+16}" fill="{ink}" font-size="16" font-weight="bold">{escape(family)}</text>',
+            f'    <text x="348" y="{y+15}" text-anchor="end" fill="{palette["null_gray"]}" '
+            f'font-size="12">{escape(mark["short_usage"])}</text>',
+        ])
+        y += 32
+        entries = list(names.items())
+        while entries:
+            # Keep the Teal pair together and avoid a single orphan swatch.
+            count = 2 if len(entries) == 5 else min(4, len(entries))
+            row, entries = entries[:count], entries[count:]
+            widths = [(336 - 6 * (count - 1)) / count] * count
+            if [name for _, name in row] == ["Periwinkle", "Deep Periwinkle", "Slate", "Lavender"]:
+                widths = [76, 109, 63, 70]
+            x = 12
+            for (key, name), width in zip(row, widths, strict=True):
+                color = palette[key]
+                parts.extend([
+                    f'    <g aria-label="{escape(name)} {color}"><rect x="{x:g}" y="{y}" width="{width:g}" '
+                    f'height="33" rx="3.5" stroke="{palette["border"]}" stroke-opacity=".55" fill="{color}"/>',
+                    f'      <text x="{x:g}" y="{y+49}" fill="{palette["snow"]}" font-size="12.6" '
+                    f'font-weight="bold" letter-spacing="-.28">{escape(name)}</text>',
+                    f'      <text x="{x:g}" y="{y+64}" fill="{palette["null_gray"]}" font-family="monospace" '
+                    f'font-size="11.75">{color}</text></g>',
+                ])
+                x += width + 6
+            y += 77
+        parts.append("  </g>")
+    height = y + 2
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="360" height="{height}" viewBox="0 0 360 {height}" '
+        'font-family="Arial,Helvetica,sans-serif" role="img" aria-labelledby="title">',
+        '  <title id="title">Sage Midnight color library</title>',
+        f'  <rect width="360" height="{height}" rx="6" fill="{palette["charcoal"]}"/>',
+        *parts, '</svg>', '',
+    ])
+
+
 def exports(source):
     system = compile_system(source, "sage")
     # Adapter usage belongs to the integrating application.
@@ -90,11 +144,13 @@ def exports(source):
         del token["consumers"]
     tokens = {"theme": "sage", "symbols": "unicode",
               "presentation": presentation, "semantic_states": system.states}
+    glyphs = read(source / "palette-glyphs.toml")
     outputs = {"colors.json": json.dumps(system.colors, indent=2) + "\n",
                "tokens.json": json.dumps(tokens, indent=2, ensure_ascii=False) + "\n",
                "colors.toml": toml_export(system.colors),
                "sage-midnight.css": css_export(system.colors),
-               "palette.svg": palette_preview(system.colors, read(source / "palette-glyphs.toml"))}
+               "palette.svg": palette_preview(system.colors, glyphs),
+               "palette-mobile.svg": mobile_palette_preview(system.colors, glyphs)}
     # The public profile uses portable Sage names; the legacy profile preserves
     # existing dotfiles identifiers and byte-for-byte native compatibility.
     for prefix, profile in (("native", "sage-midnight"), ("compat/dotfiles", "dotfiles")):

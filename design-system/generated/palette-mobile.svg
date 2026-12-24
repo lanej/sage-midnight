@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="935" viewBox="0 0 360 935" font-family="Arial,Helvetica,sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Sage Midnight color library</title>
+  <rect width="360" height="935" rx="6" fill="#0D1513"/>
+  <g aria-label="Redwood Shade">
+    <svg x="11" y="12" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ACC8B7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 3 12h3l-4 6h14l-4-6h3L9 2Zm0 16v4m7-16 5 8h-2l3 5h-4"/></svg>
+    <text x="38" y="28" fill="#ACC8B7" font-size="16" font-weight="bold">Redwood Shade</text>
+    <text x="348" y="27" text-anchor="end" fill="#B2BDB5" font-size="12">Surfaces</text>
+    <g aria-label="Midnight #0D1513"><rect x="12" y="44" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#0D1513"/>
+      <text x="12" y="93" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Midnight</text>
+      <text x="12" y="108" fill="#B2BDB5" font-family="monospace" font-size="11.75">#0D1513</text></g>
+    <g aria-label="Shadow #121D18"><rect x="97.5" y="44" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#121D18"/>
+      <text x="97.5" y="93" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Shadow</text>
+      <text x="97.5" y="108" fill="#B2BDB5" font-family="monospace" font-size="11.75">#121D18</text></g>
+    <g aria-label="Pine #17231E"><rect x="183" y="44" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#17231E"/>
+      <text x="183" y="93" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Pine</text>
+      <text x="183" y="108" fill="#B2BDB5" font-family="monospace" font-size="11.75">#17231E</text></g>
+    <g aria-label="Fir #1C2B23"><rect x="268.5" y="44" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#1C2B23"/>
+      <text x="268.5" y="93" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Fir</text>
+      <text x="268.5" y="108" fill="#B2BDB5" font-family="monospace" font-size="11.75">#1C2B23</text></g>
+    <g aria-label="Spruce #26352D"><rect x="12" y="121" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#26352D"/>
+      <text x="12" y="170" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Spruce</text>
+      <text x="12" y="185" fill="#B2BDB5" font-family="monospace" font-size="11.75">#26352D</text></g>
+    <g aria-label="Juniper #2A4034"><rect x="97.5" y="121" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#2A4034"/>
+      <text x="97.5" y="170" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Juniper</text>
+      <text x="97.5" y="185" fill="#B2BDB5" font-family="monospace" font-size="11.75">#2A4034</text></g>
+    <g aria-label="Laurel #35493E"><rect x="183" y="121" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#35493E"/>
+      <text x="183" y="170" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Laurel</text>
+      <text x="183" y="185" fill="#B2BDB5" font-family="monospace" font-size="11.75">#35493E</text></g>
+    <g aria-label="Moss #6B8575"><rect x="268.5" y="121" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#6B8575"/>
+      <text x="268.5" y="170" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Moss</text>
+      <text x="268.5" y="185" fill="#B2BDB5" font-family="monospace" font-size="11.75">#6B8575</text></g>
+  </g>
+  <path d="M12 200H348" stroke="#35493E"/>
+  <g aria-label="Bay Fog">
+    <svg x="11" y="215" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#D7DFD9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h12a3 3 0 1 0-3-3M5 13h14a2 2 0 1 0-2-2M2 17h12m4 0h3M7 21h10"/></svg>
+    <text x="38" y="231" fill="#D7DFD9" font-size="16" font-weight="bold">Bay Fog</text>
+    <text x="348" y="230" text-anchor="end" fill="#B2BDB5" font-size="12">Reading</text>
+    <g aria-label="Flint #909F95"><rect x="12" y="247" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#909F95"/>
+      <text x="12" y="296" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Flint</text>
+      <text x="12" y="311" fill="#B2BDB5" font-family="monospace" font-size="11.75">#909F95</text></g>
+    <g aria-label="Smoke #9CAB9F"><rect x="97.5" y="247" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#9CAB9F"/>
+      <text x="97.5" y="296" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Smoke</text>
+      <text x="97.5" y="311" fill="#B2BDB5" font-family="monospace" font-size="11.75">#9CAB9F</text></g>
+    <g aria-label="Stone #A3B1A7"><rect x="183" y="247" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#A3B1A7"/>
+      <text x="183" y="296" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Stone</text>
+      <text x="183" y="311" fill="#B2BDB5" font-family="monospace" font-size="11.75">#A3B1A7</text></g>
+    <g aria-label="Silver #B1B1B1"><rect x="268.5" y="247" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#B1B1B1"/>
+      <text x="268.5" y="296" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Silver</text>
+      <text x="268.5" y="311" fill="#B2BDB5" font-family="monospace" font-size="11.75">#B1B1B1</text></g>
+    <g aria-label="Ash #B2BDB5"><rect x="12" y="324" width="108" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#B2BDB5"/>
+      <text x="12" y="373" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Ash</text>
+      <text x="12" y="388" fill="#B2BDB5" font-family="monospace" font-size="11.75">#B2BDB5</text></g>
+    <g aria-label="Mist #D7DFD9"><rect x="126" y="324" width="108" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#D7DFD9"/>
+      <text x="126" y="373" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Mist</text>
+      <text x="126" y="388" fill="#B2BDB5" font-family="monospace" font-size="11.75">#D7DFD9</text></g>
+    <g aria-label="Snow #EEF1EE"><rect x="240" y="324" width="108" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#EEF1EE"/>
+      <text x="240" y="373" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Snow</text>
+      <text x="240" y="388" fill="#B2BDB5" font-family="monospace" font-size="11.75">#EEF1EE</text></g>
+  </g>
+  <path d="M12 403H348" stroke="#35493E"/>
+  <g aria-label="Understory">
+    <svg x="11" y="418" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#B7CB91" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21Q6 11 19 5M7 15C3 5 14 4 21 3c-1 9-4 17-14 12Zm4-5V6m0 4 5 1"/></svg>
+    <text x="38" y="434" fill="#B7CB91" font-size="16" font-weight="bold">Understory</text>
+    <text x="348" y="433" text-anchor="end" fill="#B2BDB5" font-size="12">Syntax</text>
+    <g aria-label="Teal #8FB9A8"><rect x="12" y="450" width="165" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#8FB9A8"/>
+      <text x="12" y="499" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Teal</text>
+      <text x="12" y="514" fill="#B2BDB5" font-family="monospace" font-size="11.75">#8FB9A8</text></g>
+    <g aria-label="Deep Teal #52B096"><rect x="183" y="450" width="165" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#52B096"/>
+      <text x="183" y="499" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Deep Teal</text>
+      <text x="183" y="514" fill="#B2BDB5" font-family="monospace" font-size="11.75">#52B096</text></g>
+    <g aria-label="Sage #ACC8B7"><rect x="12" y="527" width="108" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#ACC8B7"/>
+      <text x="12" y="576" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Sage</text>
+      <text x="12" y="591" fill="#B2BDB5" font-family="monospace" font-size="11.75">#ACC8B7</text></g>
+    <g aria-label="Lichen #B7CB91"><rect x="126" y="527" width="108" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#B7CB91"/>
+      <text x="126" y="576" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Lichen</text>
+      <text x="126" y="591" fill="#B2BDB5" font-family="monospace" font-size="11.75">#B7CB91</text></g>
+    <g aria-label="Fern #A6CD82"><rect x="240" y="527" width="108" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#A6CD82"/>
+      <text x="240" y="576" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Fern</text>
+      <text x="240" y="591" fill="#B2BDB5" font-family="monospace" font-size="11.75">#A6CD82</text></g>
+  </g>
+  <path d="M12 606H348" stroke="#35493E"/>
+  <g aria-label="Pacific Dusk">
+    <svg x="11" y="621" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#B7BDE3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a7 7 0 0 1 14 0M2 13h20M5 17h14m-11 4h8M12 2v1M3 5l1 1m17-1-1 1"/></svg>
+    <text x="38" y="637" fill="#B7BDE3" font-size="16" font-weight="bold">Pacific Dusk</text>
+    <text x="348" y="636" text-anchor="end" fill="#B2BDB5" font-size="12">Calls and types</text>
+    <g aria-label="Cyan #8CC5CC"><rect x="12" y="653" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#8CC5CC"/>
+      <text x="12" y="702" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Cyan</text>
+      <text x="12" y="717" fill="#B2BDB5" font-family="monospace" font-size="11.75">#8CC5CC</text></g>
+    <g aria-label="Deep Cyan #44B9CC"><rect x="97.5" y="653" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#44B9CC"/>
+      <text x="97.5" y="702" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Deep Cyan</text>
+      <text x="97.5" y="717" fill="#B2BDB5" font-family="monospace" font-size="11.75">#44B9CC</text></g>
+    <g aria-label="Blue #95B5D3"><rect x="183" y="653" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#95B5D3"/>
+      <text x="183" y="702" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Blue</text>
+      <text x="183" y="717" fill="#B2BDB5" font-family="monospace" font-size="11.75">#95B5D3</text></g>
+    <g aria-label="Deep Blue #6FA3DC"><rect x="268.5" y="653" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#6FA3DC"/>
+      <text x="268.5" y="702" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Deep Blue</text>
+      <text x="268.5" y="717" fill="#B2BDB5" font-family="monospace" font-size="11.75">#6FA3DC</text></g>
+    <g aria-label="Periwinkle #B7BDE3"><rect x="12" y="730" width="76" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#B7BDE3"/>
+      <text x="12" y="779" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Periwinkle</text>
+      <text x="12" y="794" fill="#B2BDB5" font-family="monospace" font-size="11.75">#B7BDE3</text></g>
+    <g aria-label="Deep Periwinkle #A4A5EB"><rect x="94" y="730" width="109" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#A4A5EB"/>
+      <text x="94" y="779" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Deep Periwinkle</text>
+      <text x="94" y="794" fill="#B2BDB5" font-family="monospace" font-size="11.75">#A4A5EB</text></g>
+    <g aria-label="Slate #8EA3BB"><rect x="209" y="730" width="63" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#8EA3BB"/>
+      <text x="209" y="779" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Slate</text>
+      <text x="209" y="794" fill="#B2BDB5" font-family="monospace" font-size="11.75">#8EA3BB</text></g>
+    <g aria-label="Lavender #C4B2D9"><rect x="278" y="730" width="70" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#C4B2D9"/>
+      <text x="278" y="779" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Lavender</text>
+      <text x="278" y="794" fill="#B2BDB5" font-family="monospace" font-size="11.75">#C4B2D9</text></g>
+  </g>
+  <path d="M12 809H348" stroke="#35493E"/>
+  <g aria-label="Campfire">
+    <svg x="11" y="824" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#DDA783" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 5-6 7-6 12a6 6 0 0 0 12 0c0-2-1-4-2-5 0 2-1 3-2 3 1-4 0-7-2-10Zm0 18c-4-1-2-4 0-6 1 2 4 5 0 6Z"/></svg>
+    <text x="38" y="840" fill="#DDA783" font-size="16" font-weight="bold">Campfire</text>
+    <text x="348" y="839" text-anchor="end" fill="#B2BDB5" font-size="12">Status</text>
+    <g aria-label="Amber #E8C88B"><rect x="12" y="856" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#E8C88B"/>
+      <text x="12" y="905" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Amber</text>
+      <text x="12" y="920" fill="#B2BDB5" font-family="monospace" font-size="11.75">#E8C88B</text></g>
+    <g aria-label="Copper #DDA783"><rect x="97.5" y="856" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#DDA783"/>
+      <text x="97.5" y="905" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Copper</text>
+      <text x="97.5" y="920" fill="#B2BDB5" font-family="monospace" font-size="11.75">#DDA783</text></g>
+    <g aria-label="Rose #F18C96"><rect x="183" y="856" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#F18C96"/>
+      <text x="183" y="905" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Rose</text>
+      <text x="183" y="920" fill="#B2BDB5" font-family="monospace" font-size="11.75">#F18C96</text></g>
+    <g aria-label="Blush #D89DAE"><rect x="268.5" y="856" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#D89DAE"/>
+      <text x="268.5" y="905" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Blush</text>
+      <text x="268.5" y="920" fill="#B2BDB5" font-family="monospace" font-size="11.75">#D89DAE</text></g>
+  </g>
+</svg>

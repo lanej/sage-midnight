@@ -1,10 +1,18 @@
-# Sage Midnight
+<a href="https://lanej.io/sage-midnight/">
+  <picture>
+    <source media="(max-width: 580px)" srcset="brand/artwork/readme-mobile.webp">
+    <img src="brand/artwork/readme-banner.webp" alt="Sage Midnight — a lighthouse on the Northern California coast at dusk">
+  </picture>
+</a>
 
-Sage Midnight is a dark color system for code, terminals, and long-form reading. It takes its five color families from an evening on the Northern California coast.
+A dark palette for code, terminals, and long-form reading. Its 32 colors take their names from the Northern California coast.
 
-![Sage Midnight palette library. All 32 swatches show their names and hex values, grouped into Redwood Shade, Bay Fog, Understory, Pacific Dusk, and Campfire.](design-system/generated/palette.svg)
+<picture>
+  <source media="(max-width: 580px)" srcset="design-system/generated/palette-mobile.svg">
+  <img src="design-system/generated/palette.svg" width="800" alt="All 32 Sage Midnight colors with names and hex values, grouped into Redwood Shade, Bay Fog, Understory, Pacific Dusk, and Campfire.">
+</picture>
 
-[Explore the swatches](https://lanej.io/sage-midnight/) · [Find a role](https://lanej.io/dotfiles/design-system/tokens/)
+[Explore the swatches](https://lanej.io/sage-midnight/) · [Find a role](https://lanej.io/dotfiles/design-system/tokens/) · [Brand kit](brand/)
 
 A swatch has a name. A role says where to use it. For example, **Deep Blue** is `#6FA3DC` and `syntax.constant` uses it. Use names when discussing color and roles when building an interface.
 
