@@ -1,4 +1,5 @@
 import json
+import plistlib
 import re
 import tomllib
 import unittest
@@ -94,6 +95,36 @@ class SageMidnightTests(unittest.TestCase):
             self.assertIn(f"    {name} {{", files[path + "zellij.kdl"])
             self.assertEqual(json.loads(files[path + "terminal-ui.json"])["roles"], self.colors["roles"])
         self.assertIn("vim.g.colors_name", files["native/colors/sage-midnight.lua"])
+
+    def test_vim_colorscheme_uses_resolved_roles_without_neovim_groups(self):
+        files = exports(SOURCE)
+        vim, roles = files["native/colors/sage-midnight.vim"], self.colors["roles"]
+        self.assertIn("let g:colors_name = 'sage-midnight'", vim)
+        self.assertIn("let g:terminal_ansi_colors = [" + ", ".join(f"'{c}'" for c in self.colors["ansi"]) + "]", vim)
+        # GUI Vim paints its own background unless Normal sets one; terminals keep theirs.
+        self.assertIn(f"highlight Normal guifg={roles['text']} ctermfg=253 guibg={roles['surface']} ctermbg=NONE", vim)
+        # A link to a Neovim-only capture is replaced by that capture's style.
+        self.assertIn(f"highlight markdownH1 guifg={roles['heading']}", vim)
+        self.assertNotRegex(vim, r"@|Dotfiles|Diagnostic|GitSigns|highlight! link \w+ @")
+        for index in re.findall(r"cterm[fb]g=(\d+)", vim):
+            self.assertTrue(16 <= int(index) <= 255)
+        self.assertNotIn("compat/dotfiles/colors/sage-midnight.vim", files)
+
+    def test_itermcolors_matches_the_terminal_palette(self):
+        files = exports(SOURCE)
+        preset, roles = plistlib.loads(files["native/sage-midnight.itermcolors"].encode()), self.colors["roles"]
+
+        def hex_color(key):
+            parts = (preset[key][f"{channel} Component"] for channel in ("Red", "Green", "Blue"))
+            return "#%02X%02X%02X" % tuple(round(part * 255) for part in parts)
+
+        self.assertEqual([hex_color(f"Ansi {i} Color") for i in range(16)], self.colors["ansi"])
+        for key, role in {"Background Color": "surface", "Foreground Color": "text", "Cursor Color": "accent",
+                          "Selection Color": "selection.solid.bg", "Selected Text Color": "selection.solid.fg"}.items():
+            self.assertEqual(hex_color(key), roles[role])
+        self.assertTrue(all(color["Color Space"] == "sRGB" and color["Alpha Component"] == 1.0
+                            for color in preset.values()))
+        self.assertNotIn("compat/dotfiles/sage-midnight.itermcolors", files)
 
     def test_deep_pairs_have_distinct_roles_and_contrast(self):
         palette = self.colors["palette"]

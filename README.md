@@ -36,7 +36,7 @@ Pin a [release](https://github.com/lanej/sage-midnight/releases) and consume its
 - [sage-midnight.css](design-system/generated/sage-midnight.css) exposes CSS variables for every swatch, semantic role and ANSI slot. An opt-in HTML theme supplies basic surface, text, link, selection and focus styles.
 - [colors.toml](design-system/generated/colors.toml) and [colors.json](design-system/generated/colors.json) contain the same resolved palette, ordered names, semantic roles, component styles and ANSI mapping.
 - [tokens.json](design-system/generated/tokens.json) contains presentation tokens and semantic states with their glyphs, ASCII fallbacks, emphasis and color roles.
-- [Native themes](design-system/generated/native) include Kitty, Neovim, Zellij, Atuin, btop, eza, fzf, Skim, Glow, Delta, bat, Pi, Lumis, Mermaid, Chrome, Claude Code and Codex CLI. Download the native ZIP from the release or copy individual files. See [native usage](docs/native.md).
+- [Native themes](design-system/generated/native) include Kitty, Vim, Neovim, iTerm2, Zellij, Atuin, btop, eza, fzf, Skim, Glow, Delta, bat, Pi, Lumis, Mermaid, Chrome, Claude Code and Codex CLI. Download the native ZIP from the release or copy individual files. See [native usage](docs/native.md).
 
 ### Neovim
 

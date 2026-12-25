@@ -7,6 +7,8 @@ All files in [native](../design-system/generated/native) are generated from the 
 | Kitty | `kitty.conf` | Include from kitty.conf |
 | Neovim | `colors/sage-midnight.lua` | Install the repository as a plugin or copy the standalone native artifact |
 | Neovim integration | `neovim.lua`, `lualine.lua` | Lua data tables for UI and statusline consumers |
+| Vim / MacVim | `colors/sage-midnight.vim` | Copy into `~/.vim/colors` and select `colorscheme sage-midnight`. MacVim needs nothing else; terminal Vim needs `set termguicolors` for exact colors and otherwise uses the nearest xterm-256 colors |
+| iTerm2 | `sage-midnight.itermcolors` | Import under Profiles > Colors > Color Presets, or open the file |
 | Zellij | `zellij.kdl` | Place in the themes directory and select `sage-midnight` |
 | Atuin | `atuin.toml` | Store as a named theme and select it |
 | btop | `btop.theme` | Place in the themes directory |
