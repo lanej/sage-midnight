@@ -38,6 +38,28 @@ Pin a [release](https://github.com/lanej/sage-midnight/releases) and consume its
 - [tokens.json](design-system/generated/tokens.json) contains presentation tokens and semantic states with their glyphs, ASCII fallbacks, emphasis and color roles.
 - [Native themes](design-system/generated/native) include Kitty, Neovim, Zellij, Atuin, btop, eza, fzf, Skim, Glow, Delta, bat, Pi, Lumis, Mermaid, Chrome, Claude Code and Codex CLI. Download the native ZIP from the release or copy individual files. See [native usage](docs/native.md).
 
+### Neovim
+
+Install this repository with your plugin manager (for example, lazy.nvim):
+
+```lua
+{
+  "lanej/sage-midnight",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    vim.opt.termguicolors = true
+    vim.cmd.colorscheme("sage-midnight")
+  end,
+}
+```
+
+Pin a release that includes the plugin entry point once available. The colorscheme
+uses the generated Neovim artifact; no dotfiles installation or build is required.
+It preserves a transparent normal background: use Midnight (`#0D1513`) in your
+terminal for the intended appearance. See [native usage](docs/native.md#neovim)
+for a standalone installation.
+
 ### HTML
 
 Save the released stylesheet alongside your page. Use the optional `data-sage-midnight` attribute for base colors, or import the variables and retain your own presentation.
