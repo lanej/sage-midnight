@@ -1,4 +1,14 @@
-# Sage Midnight brand kit
+# Headland brand kit
+
+[Natural color. Deliberate contrast.](headland/README.md)
+
+![Headland brand sheet](headland/Headland-Brand-Sheet.png)
+
+[Full brand kit and usage guide](headland/) · [Primary mark](headland/marks/headland.svg) · [Horizontal logo](headland/marks/lockup-dark.svg)
+
+The original Sage Midnight landscape, palette values and family glyphs are unchanged. Legacy assets below remain available for older integrations.
+
+## Legacy Sage Midnight assets
 
 [Brand sheet (PDF)](Sage-Midnight.pdf) · [Brand sheet (PNG)](Sage-Midnight.png) · [Primary mark](marks/sage-midnight.svg) · [Horizontal logo](marks/lockup.svg)
 

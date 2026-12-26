@@ -1,6 +1,6 @@
 # Native theme artifacts
 
-All files in [native](../design-system/generated/native) are generated from the resolved Sage Midnight system. They are appearance data or configuration fragments. Use the application's own installation and configuration procedure.
+All files in [native](../design-system/generated/native) are generated from the resolved Headland system (formerly Sage Midnight). They are appearance data or configuration fragments. Use the application's own installation and configuration procedure.
 
 | Application | Artifact | Use |
 | --- | --- | --- |
@@ -34,8 +34,10 @@ scheme:
 
 ```lua
 vim.opt.termguicolors = true
-vim.cmd.colorscheme("sage-midnight")
+vim.cmd.colorscheme("headland")
 ```
+
+`sage-midnight` remains a supported alias with the same highlights. Existing native identifiers and artifact filenames are unchanged.
 
 Alternatively, copy `design-system/generated/native/colors/sage-midnight.lua`
 from a pinned release into `~/.config/nvim/colors/sage-midnight.lua`. That file

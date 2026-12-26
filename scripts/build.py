@@ -43,7 +43,7 @@ def palette_preview(colors, glyphs):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}"',
         f'     width="{width}" height="{height}" role="img" aria-labelledby="title description">',
-        '  <title id="title">Sage Midnight color library</title>',
+        '  <title id="title">Headland color library</title>',
         f'  <desc id="description">{escape(description)}.</desc>',
         f'  <rect width="{width}" height="{height}" rx="12" fill="{palette["charcoal"]}"/>',
         f'  <g fill="{palette["text"]}" font-family="system-ui, sans-serif">',
@@ -130,7 +130,7 @@ def mobile_palette_preview(colors, glyphs):
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="360" height="{height}" viewBox="0 0 360 {height}" '
         'font-family="Arial,Helvetica,sans-serif" role="img" aria-labelledby="title">',
-        '  <title id="title">Sage Midnight color library</title>',
+        '  <title id="title">Headland color library</title>',
         f'  <rect width="360" height="{height}" rx="6" fill="{palette["charcoal"]}"/>',
         *parts, '</svg>', '',
     ])

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Headland compact mark"><defs><clipPath id="s"><rect x="0" y="0" width="16" height="16" rx="3"/></clipPath></defs><g clip-path="url(#s)">
+ <rect width="16" height="16" fill="#17231E"/>
+ <path d="M0 6H16V8H0Z" fill="#DDA783"/><circle cx="12.5" cy="4.5" r="2" fill="#E8C88B"/>
+ <path d="M0 8H16V16H0Z" fill="#6FA3DC"/><path d="M0 12H16V14H0Z" fill="#8CC5CC"/>
+ <path d="M0 7 3 6 5 7 7 5H10L11 7 9 11 7 12H0Z" fill="#ACC8B7"/>
+ <path d="M7 2H9V6H7Z" fill="#EEF1EE"/><path d="M6 1H10V2H6Z" fill="#DDA783"/>
+ </g></svg>
