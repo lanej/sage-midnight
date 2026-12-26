@@ -33,7 +33,7 @@ The [generator](scripts/theme_palette_variants.py) converts each base to OKLCH, 
 
 The rebrand preserves the palette values, semantic roles, `--sage-*` CSS variables, `data-sage-midnight` attribute, existing artifact names, native identifiers, and historical release tags. The new release also provides `headland.css` and `headland-native.zip` aliases.
 
-Pin a [release](https://github.com/lanej/headland/releases) and consume its generated files. Applications can build and run offline.
+Pin a [release](https://github.com/lanej/sage-midnight/releases) and consume its generated files. Applications can build and run offline.
 
 - [sage-midnight.css](design-system/generated/sage-midnight.css) exposes CSS variables for every swatch, semantic role and ANSI slot. An opt-in HTML theme supplies basic surface, text, link, selection and focus styles.
 - [colors.toml](design-system/generated/colors.toml) and [colors.json](design-system/generated/colors.json) contain the same resolved palette, ordered names, semantic roles, component styles and ANSI mapping.
@@ -46,7 +46,7 @@ Install this repository with your plugin manager (for example, lazy.nvim):
 
 ```lua
 {
-  "lanej/headland",
+  "lanej/sage-midnight",
   lazy = false,
   priority = 1000,
   config = function()
