@@ -1,18 +1,18 @@
-<a href="https://lanej.io/sage-midnight/">
+<a href="https://lanej.io/headland/">
   <picture>
-    <source media="(max-width: 580px)" srcset="brand/artwork/readme-mobile.webp">
-    <img src="brand/artwork/readme-banner.webp" alt="Sage Midnight — a lighthouse on the Northern California coast at dusk">
+    <source media="(max-width: 580px)" srcset="brand/headland/artwork/readme-mobile.webp">
+    <img src="brand/headland/artwork/readme-banner.webp" alt="Headland — a lighthouse on the Northern California coast at dusk">
   </picture>
 </a>
 
-A dark palette for code, terminals, and long-form reading. Its 32 colors take their names from the Northern California coast.
+**Headland** (formerly Sage Midnight) — natural color, deliberate contrast. A dark color system for code, terminals, interfaces, and long-form reading. Its 32 colors take their names from the Northern California coast.
 
 <picture>
   <source media="(max-width: 580px)" srcset="design-system/generated/palette-mobile.svg">
-  <img src="design-system/generated/palette.svg" width="800" alt="All 32 Sage Midnight colors with names and hex values, grouped into Redwood Shade, Bay Fog, Understory, Pacific Dusk, and Campfire.">
+  <img src="design-system/generated/palette.svg" width="800" alt="All 32 Headland colors with names and hex values, grouped into Redwood Shade, Bay Fog, Understory, Pacific Dusk, and Campfire.">
 </picture>
 
-[Explore the swatches](https://lanej.io/sage-midnight/) · [Find a role](https://lanej.io/dotfiles/design-system/tokens/) · [Brand kit](brand/)
+[Explore the swatches](https://lanej.io/headland/) · [Find a role](https://lanej.io/dotfiles/design-system/tokens/) · [Brand kit](brand/)
 
 A swatch has a name. A role says where to use it. For example, **Deep Blue** is `#6FA3DC` and `syntax.constant` uses it. Use names when discussing color and roles when building an interface.
 
@@ -31,7 +31,9 @@ The [generator](scripts/theme_palette_variants.py) converts each base to OKLCH, 
 
 ## Use a release
 
-Pin a [release](https://github.com/lanej/sage-midnight/releases) and consume its generated files. Applications can build and run offline.
+The rebrand preserves the palette values, semantic roles, `--sage-*` CSS variables, `data-sage-midnight` attribute, existing artifact names, native identifiers, and historical release tags. The new release also provides `headland.css` and `headland-native.zip` aliases.
+
+Pin a [release](https://github.com/lanej/headland/releases) and consume its generated files. Applications can build and run offline.
 
 - [sage-midnight.css](design-system/generated/sage-midnight.css) exposes CSS variables for every swatch, semantic role and ANSI slot. An opt-in HTML theme supplies basic surface, text, link, selection and focus styles.
 - [colors.toml](design-system/generated/colors.toml) and [colors.json](design-system/generated/colors.json) contain the same resolved palette, ordered names, semantic roles, component styles and ANSI mapping.
@@ -44,17 +46,17 @@ Install this repository with your plugin manager (for example, lazy.nvim):
 
 ```lua
 {
-  "lanej/sage-midnight",
+  "lanej/headland",
   lazy = false,
   priority = 1000,
   config = function()
     vim.opt.termguicolors = true
-    vim.cmd.colorscheme("sage-midnight")
+    vim.cmd.colorscheme("headland")
   end,
 }
 ```
 
-Pin a release that includes the plugin entry point once available. The colorscheme
+Pin v0.3.0 or a later release to use the Headland name. The legacy `sage-midnight` colorscheme remains supported. The colorscheme
 uses the generated Neovim artifact; no dotfiles installation or build is required.
 It preserves a transparent normal background: use Midnight (`#0D1513`) in your
 terminal for the intended appearance. See [native usage](docs/native.md#neovim)
@@ -67,7 +69,7 @@ Save the released stylesheet alongside your page. Use the optional `data-sage-mi
 ```html
 <link rel="stylesheet" href="sage-midnight.css">
 <main data-sage-midnight>
-  <p style="color: var(--sage-role-text-strong)">Sage Midnight</p>
+  <p style="color: var(--sage-role-text-strong)">Headland</p>
   <code style="color: var(--sage-role-syntax-constant)">42</code>
 </main>
 ```

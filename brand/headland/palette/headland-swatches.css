@@ -1,0 +1,34 @@
+:root {
+  --headland-color-midnight: #0D1513;
+  --headland-color-shadow: #121D18;
+  --headland-color-pine: #17231E;
+  --headland-color-fir: #1C2B23;
+  --headland-color-spruce: #26352D;
+  --headland-color-juniper: #2A4034;
+  --headland-color-laurel: #35493E;
+  --headland-color-moss: #6B8575;
+  --headland-color-flint: #909F95;
+  --headland-color-smoke: #9CAB9F;
+  --headland-color-stone: #A3B1A7;
+  --headland-color-silver: #B1B1B1;
+  --headland-color-ash: #B2BDB5;
+  --headland-color-mist: #D7DFD9;
+  --headland-color-snow: #EEF1EE;
+  --headland-color-teal: #8FB9A8;
+  --headland-color-deep-teal: #52B096;
+  --headland-color-sage: #ACC8B7;
+  --headland-color-lichen: #B7CB91;
+  --headland-color-fern: #A6CD82;
+  --headland-color-cyan: #8CC5CC;
+  --headland-color-deep-cyan: #44B9CC;
+  --headland-color-blue: #95B5D3;
+  --headland-color-deep-blue: #6FA3DC;
+  --headland-color-periwinkle: #B7BDE3;
+  --headland-color-deep-periwinkle: #A4A5EB;
+  --headland-color-slate: #8EA3BB;
+  --headland-color-lavender: #C4B2D9;
+  --headland-color-amber: #E8C88B;
+  --headland-color-copper: #DDA783;
+  --headland-color-rose: #F18C96;
+  --headland-color-blush: #D89DAE;
+}

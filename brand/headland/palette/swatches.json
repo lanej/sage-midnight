@@ -1,0 +1,172 @@
+{
+  "Redwood Shade": [
+    {
+      "name": "Midnight",
+      "key": "charcoal",
+      "hex": "#0D1513"
+    },
+    {
+      "name": "Shadow",
+      "key": "tool_output",
+      "hex": "#121D18"
+    },
+    {
+      "name": "Pine",
+      "key": "raised",
+      "hex": "#17231E"
+    },
+    {
+      "name": "Fir",
+      "key": "statusline",
+      "hex": "#1C2B23"
+    },
+    {
+      "name": "Spruce",
+      "key": "selected",
+      "hex": "#26352D"
+    },
+    {
+      "name": "Juniper",
+      "key": "statusline_model",
+      "hex": "#2A4034"
+    },
+    {
+      "name": "Laurel",
+      "key": "statusline_directory",
+      "hex": "#35493E"
+    },
+    {
+      "name": "Moss",
+      "key": "border",
+      "hex": "#6B8575"
+    }
+  ],
+  "Bay Fog": [
+    {
+      "name": "Flint",
+      "key": "subtle",
+      "hex": "#909F95"
+    },
+    {
+      "name": "Smoke",
+      "key": "comment",
+      "hex": "#9CAB9F"
+    },
+    {
+      "name": "Stone",
+      "key": "muted",
+      "hex": "#A3B1A7"
+    },
+    {
+      "name": "Silver",
+      "key": "inlay",
+      "hex": "#B1B1B1"
+    },
+    {
+      "name": "Ash",
+      "key": "null_gray",
+      "hex": "#B2BDB5"
+    },
+    {
+      "name": "Mist",
+      "key": "text",
+      "hex": "#D7DFD9"
+    },
+    {
+      "name": "Snow",
+      "key": "snow",
+      "hex": "#EEF1EE"
+    }
+  ],
+  "Understory": [
+    {
+      "name": "Teal",
+      "key": "teal",
+      "hex": "#8FB9A8"
+    },
+    {
+      "name": "Deep Teal",
+      "key": "teal.variant",
+      "hex": "#52B096"
+    },
+    {
+      "name": "Sage",
+      "key": "sage",
+      "hex": "#ACC8B7"
+    },
+    {
+      "name": "Lichen",
+      "key": "lichen",
+      "hex": "#B7CB91"
+    },
+    {
+      "name": "Fern",
+      "key": "success",
+      "hex": "#A6CD82"
+    }
+  ],
+  "Pacific Dusk": [
+    {
+      "name": "Cyan",
+      "key": "cyan",
+      "hex": "#8CC5CC"
+    },
+    {
+      "name": "Deep Cyan",
+      "key": "cyan.variant",
+      "hex": "#44B9CC"
+    },
+    {
+      "name": "Blue",
+      "key": "blue",
+      "hex": "#95B5D3"
+    },
+    {
+      "name": "Deep Blue",
+      "key": "blue.variant",
+      "hex": "#6FA3DC"
+    },
+    {
+      "name": "Periwinkle",
+      "key": "periwinkle",
+      "hex": "#B7BDE3"
+    },
+    {
+      "name": "Deep Periwinkle",
+      "key": "periwinkle.variant",
+      "hex": "#A4A5EB"
+    },
+    {
+      "name": "Slate",
+      "key": "slate",
+      "hex": "#8EA3BB"
+    },
+    {
+      "name": "Lavender",
+      "key": "lavender",
+      "hex": "#C4B2D9"
+    }
+  ],
+  "Campfire": [
+    {
+      "name": "Amber",
+      "key": "amber",
+      "hex": "#E8C88B"
+    },
+    {
+      "name": "Copper",
+      "key": "copper",
+      "hex": "#DDA783"
+    },
+    {
+      "name": "Rose",
+      "key": "rose",
+      "hex": "#F18C96"
+    },
+    {
+      "name": "Blush",
+      "key": "dusty_rose",
+      "hex": "#D89DAE"
+    }
+  ]
+}
