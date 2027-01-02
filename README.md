@@ -5,29 +5,51 @@
   </picture>
 </a>
 
-**Headland** (formerly Sage Midnight) — natural color, deliberate contrast. A dark color system for code, terminals, interfaces, and long-form reading. Its 33 colors take their names from the Northern California coast.
+**Headland** (formerly Sage Midnight) — natural color, deliberate contrast. A dark color system for code, terminals, interfaces, and long-form reading. Its 37 colors take their names from the Northern California coast.
 
 <picture>
   <source media="(max-width: 580px)" srcset="design-system/generated/palette-mobile.svg">
-  <img src="design-system/generated/palette.svg" width="800" alt="All 33 Headland colors with names and hex values, grouped into Redwood Shade, Bay Fog, Understory, Pacific Dusk, and Campfire.">
+  <img src="design-system/generated/palette.svg" width="800" alt="All 37 Headland colors with names and hex values, grouped into Redwood Shade, Bay Fog, Understory, Pacific Dusk, and Campfire.">
 </picture>
 
 [Explore the swatches](https://lanej.io/headland/) · [Find a role](https://lanej.io/dotfiles/design-system/tokens/) · [Brand kit](brand/)
 
-A swatch has a name. A role says where to use it. For example, **Deep Blue** is `#6FA3DC` and `syntax.constant` uses it. Use names when discussing color and roles when building an interface.
+A swatch has a name. A role says where to use it. For example, **Cool Violet** is `#A491C8` and `syntax.constant` uses it. Use names when discussing color and roles when building an interface.
 
 ## How the colors work
 
-The [preset](design-system/themes/sage.toml) defines 29 base colors. Redwood Shade and Bay Fog progress from dark to light. Four chromatic colors each have a Deep companion.
+The [preset](design-system/themes/sage.toml) defines 31 base colors. Redwood Shade and Bay Fog progress from dark to light. Six chromatic colors each have a Deep companion.
 
 | Base | Deep companion | Role |
 | --- | --- | --- |
 | Teal | Deep Teal `#52B096` | `syntax.number` |
-| Cyan | Deep Cyan `#44B9CC` | `syntax.function.imported` |
-| Blue | Deep Blue `#6FA3DC` | `syntax.constant` |
-| Periwinkle | Deep Periwinkle `#A4A5EB` | `syntax.variant` |
+| Green | Deep Green `#14B05C` | `syntax.function.imported` |
+| Cyan | Deep Cyan `#44B9CC` | Available to adapters |
+| Blue | Deep Blue `#6FA3DC` | Available to adapters |
+| Periwinkle | Deep Periwinkle `#A4A5EB` | `syntax.primitive` |
+| Lichen | Deep Lichen `#97BF64` | `syntax.string` |
 
 The [generator](scripts/theme_palette_variants.py) converts each base to OKLCH, subtracts 0.0589 from lightness, adds 0.0463 to chroma, and rotates hue by 5°. It raises lightness in 0.0005 steps when needed to fit sRGB and maintain at least 4.5∶1 contrast against Midnight, Pine, and Spruce. The [semantic matrix](design-system/semantic-matrix.toml) checks which roles should share a color and which must stay distinguishable.
+
+## Reading code
+
+Follow a field from its definition through an initializer to a read. All three use Cyan. Green identifies function definitions, local calls and methods. Deep Green marks imported calls. Cool Violet marks constants. Parameters stay Ash from binding to use, while locals use Mist. Named types use Periwinkle and primitives use Deep Periwinkle. Lavender identifies a particular enum variant or Boolean value. Spelling carries the difference between true and false. Rust lifetimes use italic Slate.
+
+![Matched Rust, Go and TypeScript retry policies on Midnight](design-system/generated/syntax-retry.svg)
+
+[Compare the delivery handlers](design-system/generated/syntax-delivery.svg) · [Inspect the measured relationships](design-system/generated/syntax-matrix.svg) · [Explore the code gallery](https://lanej.io/headland/code/)
+
+Blue marks a branch, Copper a return, and Blush a panic, throw or raise. Deep Lichen keeps strings apart from Amber interpolation boundaries. These annotated specimens show the intended roles. An editor needs the corresponding parser or language server captures to distinguish a parameter from a local, or an imported call from a local one.
+
+### What would disprove a choice?
+
+The [matrix](design-system/semantic-matrix.toml) specifies an exact match, a bounded interval for related roles, or a minimum separation. Compare Euclidean distances in OKLab before rounding. Bounds are inclusive. For example, a named type and variant must be 0.020–0.060 apart, a primitive and a Boolean 0.000–0.080 apart, and each Boolean at least 0.060 from both branches and strings. These are Headland design targets. They do not guarantee that every reader can distinguish two colors.
+
+Flint comments must stay at least 0.100 from fields, parameters, locals, constants and both kinds of calls. Cyan measures 0.1100. Local and imported calls must stay 0.030–0.080 apart and share a generated family.
+
+The [matrix graphic](design-system/generated/syntax-matrix.svg) shows each target alongside its measured distance. Every syntax foreground must reach 4.5∶1 relative luminance contrast on each of Midnight, Pine and Spruce. The build also rejects undeclared shared syntax colors, broken companion lineage, and assignments that disagree with their named slots.
+
+Run `python3 scripts/build.py --check` and `python3 -m unittest discover -s scripts` with Python 3.11 or later. Edit the [annotated samples](design-system/syntax-samples.json) and the role definitions, then regenerate with `python3 scripts/build.py`. The [review data](design-system/generated/syntax-review.json) feeds both the website and the visual comparison.
 
 ## Use a release
 

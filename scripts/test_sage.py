@@ -20,11 +20,11 @@ class SageMidnightTests(unittest.TestCase):
     def test_every_color_has_one_name(self):
         names = self.colors["palette_names"]
         self.assertEqual(list(names), ["Redwood Shade", "Bay Fog", "Understory", "Pacific Dusk", "Campfire"])
-        self.assertEqual([len(group) for group in names.values()], [8, 7, 5, 9, 4])
+        self.assertEqual([len(group) for group in names.values()], [8, 7, 8, 10, 4])
         slots = [key for group in names.values() for key in group]
         self.assertCountEqual(slots, self.colors["palette"])
-        self.assertEqual(len(set(self.colors["palette"].values())), 33)
-        self.assertEqual(len(self.theme["palette"]), 29)
+        self.assertEqual(len(set(self.colors["palette"].values())), 37)
+        self.assertEqual(len(self.theme["palette"]), 31)
         self.assertEqual(len(self.colors["ansi"]), 16)
         self.assertEqual(self.colors["ansi"][0], "#17231E")
         self.assertEqual(self.colors["ansi"][15], "#EEF1EE")
@@ -131,9 +131,9 @@ class SageMidnightTests(unittest.TestCase):
         roles = self.colors["roles"]
         for base, role, expected in [
             ("teal", "syntax.number", "#52B096"),
-            ("cyan", "syntax.function.imported", "#44B9CC"),
-            ("blue", "syntax.constant", "#6FA3DC"),
-            ("periwinkle", "syntax.variant", "#A4A5EB"),
+            ("green", "syntax.function.imported", "#14B05C"),
+            ("lichen", "syntax.string", "#97BF64"),
+            ("periwinkle", "syntax.primitive", "#A4A5EB"),
         ]:
             with self.subTest(role=role):
                 self.assertEqual(roles[role], expected)
@@ -141,6 +141,23 @@ class SageMidnightTests(unittest.TestCase):
                 self.assertNotEqual(palette[base], expected)
                 for bg in ("surface", "surface.raised", "surface.selected"):
                     self.assertGreaterEqual(contrast(expected, roles[bg]), 4.5)
+
+    def test_field_and_call_palette(self):
+        roles = self.colors["roles"]
+        for role, ink in {"member": "#8CC5CC", "variable.reference": "#8CC5CC",
+                          "function": "#6AB774", "annotation": "#6AB774",
+                          "constant": "#A491C8", "comment": "#909F95"}.items():
+            self.assertEqual(roles["syntax." + role], ink)
+        for key, ink in {"blue.variant": "#6FA3DC", "cyan.variant": "#44B9CC"}.items():
+            self.assertEqual(self.colors["palette"][key], ink)
+        matrix = read(SOURCE / "semantic-matrix.toml")
+        for role in ("member", "parameter", "variable", "constant", "function", "function.imported"):
+            row = next(r for r in matrix["relations"] if r["from"] == "syntax.comment"
+                       and r["to"] == "syntax." + role)
+            self.assertEqual(row["minimum_oklab"], .10)
+        stone = roles | {"syntax.member": "#A3B1A7", "syntax.variable.reference": "#A3B1A7"}
+        with self.assertRaisesRegex(ValueError, "comment-vs-member .*below"):
+            validate_matrix(matrix, stone, self.colors["palette"], "sage")
 
     def test_ascii_retains_state_meaning(self):
         ascii_system = compile_system(SOURCE, "sage", "ascii")
@@ -171,3 +188,27 @@ class SageMidnightTests(unittest.TestCase):
         roles["syntax.function.imported"] = roles["syntax.function"]
         with self.assertRaises(ValueError):
             validate_matrix(read(SOURCE / "semantic-matrix.toml"), roles, self.colors["palette"], "sage")
+
+    def test_review_bounds_and_aliases_fail_independently(self):
+        roles, palette = self.colors["roles"], self.colors["palette"]
+        for name, key, value, error in [
+            ("type-to-variant", "maximum_oklab", .025, "above"),
+            ("type-to-variant", "minimum_oklab", .05, "below"),
+            ("type-to-variant", "maximum_oklab", .01, "invalid upper bound"),
+            ("true-vs-false", "maximum_oklab", .08, "alias"),
+        ]:
+            matrix = read(SOURCE / "semantic-matrix.toml")
+            row = next(row for row in matrix["relations"] if row["id"] == name)
+            row[key] = value
+            with self.subTest(name=name, key=key), self.assertRaisesRegex(ValueError, error):
+                validate_matrix(matrix, roles, palette, "sage")
+
+    def test_discrete_values_and_published_measurements(self):
+        roles = self.colors["roles"]
+        for name in ("variant", "boolean.true", "boolean.false"):
+            self.assertEqual(roles["syntax." + name], self.colors["palette"]["lavender"])
+        review = json.loads(exports(SOURCE)["syntax-review.json"])
+        self.assertEqual(len(review["rows"]), 51)
+        self.assertTrue(all(row["supported"] for row in review["rows"]))
+        self.assertNotIn("labels", review)
+        self.assertFalse(any("scores" in row for row in review["rows"]))

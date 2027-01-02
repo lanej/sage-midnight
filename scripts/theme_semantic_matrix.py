@@ -81,6 +81,8 @@ def validate_matrix(matrix, roles, palette, preset):
             raise ValueError(f"semantic matrix: invalid relation {name!r}")
         seen_relations.add(name)
         minimum = relation.get("minimum_oklab")
+        maximum = relation.get("maximum_oklab")
+        floor = 0 if kind == "refinement" and maximum is not None else 0.03
         if kind == "alias":
             reason = relation.get("reason")
             if not isinstance(reason, str) or not reason.strip():
@@ -90,10 +92,12 @@ def validate_matrix(matrix, roles, palette, preset):
                 group = groups[left] | groups[right]
                 for role in group:
                     groups[role] = group
-            if minimum is not None:
+            if minimum is not None or maximum is not None:
                 raise ValueError(f"semantic matrix: alias {name} may not demand color separation")
-        elif type(minimum) not in (float, int) or not 0.03 <= minimum <= 0.30:
+        elif type(minimum) not in (float, int) or not floor <= minimum <= 0.30:
             raise ValueError(f"semantic matrix: invalid color-separation requirement for {name}")
+        if maximum is not None and (type(maximum) not in (float, int) or not minimum <= maximum <= 0.30):
+            raise ValueError(f"semantic matrix: invalid upper bound for {name}")
         if kind == "refinement" and relation.get("family") is not None:
             family = relation["family"]
             max_hue = relation.get("max_hue_delta_degrees")
@@ -118,14 +122,17 @@ def validate_matrix(matrix, roles, palette, preset):
                 if (palette.get(family) != a or palette.get(family + ".variant") != b
                         or hue_delta(a, b) > relation["max_hue_delta_degrees"]):
                     raise ValueError(f"semantic matrix: {name} must use a related {family} companion")
-            if kind == "opposition":
+            if maximum is not None and span > maximum:
+                raise ValueError(f"semantic matrix: {name} Oklab {span:.4f} above {maximum:.3f}")
+            if forbidden:
                 for forbidden_role in forbidden:
                     if b == roles[forbidden_role] or a == roles[forbidden_role]:
                         raise ValueError(f"semantic matrix: {name} conflates truth and outcome ({forbidden_role})")
         else:
-            supported = (a == b) if kind == "alias" else (span >= minimum)
+            supported = (a == b) if kind == "alias" else (span >= minimum and (maximum is None or span <= maximum))
         resolved.append({"id": name, "axis": axis, "kind": kind,
                          "from": left, "to": right, "from_color": a, "to_color": b,
+                         "minimum_oklab": minimum, "maximum_oklab": maximum,
                          "oklab_distance": round(span, 4), "supported": supported})
 
     if preset == "sage":
@@ -147,8 +154,8 @@ def validate_matrix(matrix, roles, palette, preset):
     # The grayscale row is a hierarchy of authored Sage-tinted neutrals, not
     # an invitation to turn Boolean false or actual errors into gray statuses.
     neutral = matrix.get("sage", {}).get("neutral_scale", {}).get("roles")
-    expected_neutral = ["text.strong", "text", "syntax.null", "text.muted",
-                        "syntax.comment", "text.subtle"]
+    expected_neutral = ["text.strong", "text", "syntax.parameter", "text.muted",
+                        "syntax.comment"]
     if neutral != expected_neutral:
         raise ValueError("semantic matrix: neutral scale must preserve the declared hierarchy")
     if preset == "sage":
@@ -156,13 +163,13 @@ def validate_matrix(matrix, roles, palette, preset):
         if (any(inks[i] == inks[j] for i in range(len(inks)) for j in range(i+1, len(inks)))
                 or any(luminance(inks[i]) <= luminance(inks[i+1]) for i in range(len(inks)-1))):
             raise ValueError("semantic matrix: neutral scale must have strictly descending luminance")
-        for role in neutral:
+        for role in syntax | set(neutral):
             for surface in ("surface", "surface.raised", "surface.selected"):
                 if contrast(roles[role], roles[surface]) < 4.5:
-                    raise ValueError(f"semantic matrix: neutral {role} lacks 4.5:1 on {surface}")
+                    raise ValueError(f"semantic matrix: {role} lacks 4.5:1 on {surface}")
         for polar in ("syntax.boolean.true", "syntax.boolean.false", "status.error"):
             if distance(roles["syntax.null"], roles[polar]) < 0.060:
-                raise ValueError(f"semantic matrix: null gray conflates absence and {polar}")
+                raise ValueError(f"semantic matrix: null conflates absence and {polar}")
 
     mapped_precedence = {}
     for entry in precedence:

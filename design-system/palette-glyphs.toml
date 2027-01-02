@@ -14,14 +14,14 @@ ink = "text"
 path = "M2 9h12a3 3 0 1 0-3-3M5 13h14a2 2 0 1 0-2-2M2 17h12m4 0h3M7 21h10"
 
 ["Understory"]
-usage = "Members, numbers, keywords, strings, success"
+usage = "Calls, absence, numbers, keywords, strings, success"
 short_usage = "Syntax"
 ink = "lichen"
 path = "M4 21Q6 11 19 5M7 15C3 5 14 4 21 3c-1 9-4 17-14 12Zm4-5V6m0 4 5 1"
 
 ["Pacific Dusk"]
-usage = "Calls, constants, types, modules, focus"
-short_usage = "Calls and types"
+usage = "Fields, constants, types, modules, focus"
+short_usage = "Fields and types"
 ink = "periwinkle"
 path = "M5 13a7 7 0 0 1 14 0M2 13h20M5 17h14m-11 4h8M12 2v1M3 5l1 1m17-1-1 1"
 

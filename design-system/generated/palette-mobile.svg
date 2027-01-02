@@ -62,27 +62,36 @@
     <svg x="11" y="418" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#B7CB91" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21Q6 11 19 5M7 15C3 5 14 4 21 3c-1 9-4 17-14 12Zm4-5V6m0 4 5 1"/></svg>
     <text x="38" y="434" fill="#B7CB91" font-size="16" font-weight="bold">Understory</text>
     <text x="348" y="433" text-anchor="end" fill="#B2BDB5" font-size="12">Syntax</text>
-    <g aria-label="Teal #8FB9A8"><rect x="12" y="450" width="165" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#8FB9A8"/>
+    <g aria-label="Teal #8FB9A8"><rect x="12" y="450" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#8FB9A8"/>
       <text x="12" y="499" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Teal</text>
       <text x="12" y="514" fill="#B2BDB5" font-family="monospace" font-size="11.75">#8FB9A8</text></g>
-    <g aria-label="Deep Teal #52B096"><rect x="183" y="450" width="165" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#52B096"/>
-      <text x="183" y="499" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Deep Teal</text>
-      <text x="183" y="514" fill="#B2BDB5" font-family="monospace" font-size="11.75">#52B096</text></g>
-    <g aria-label="Sage #ACC8B7"><rect x="12" y="527" width="108" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#ACC8B7"/>
+    <g aria-label="Deep Teal #52B096"><rect x="97.5" y="450" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#52B096"/>
+      <text x="97.5" y="499" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Deep Teal</text>
+      <text x="97.5" y="514" fill="#B2BDB5" font-family="monospace" font-size="11.75">#52B096</text></g>
+    <g aria-label="Green #6AB774"><rect x="183" y="450" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#6AB774"/>
+      <text x="183" y="499" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Green</text>
+      <text x="183" y="514" fill="#B2BDB5" font-family="monospace" font-size="11.75">#6AB774</text></g>
+    <g aria-label="Deep Green #14B05C"><rect x="268.5" y="450" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#14B05C"/>
+      <text x="268.5" y="499" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Deep Green</text>
+      <text x="268.5" y="514" fill="#B2BDB5" font-family="monospace" font-size="11.75">#14B05C</text></g>
+    <g aria-label="Sage #ACC8B7"><rect x="12" y="527" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#ACC8B7"/>
       <text x="12" y="576" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Sage</text>
       <text x="12" y="591" fill="#B2BDB5" font-family="monospace" font-size="11.75">#ACC8B7</text></g>
-    <g aria-label="Lichen #B7CB91"><rect x="126" y="527" width="108" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#B7CB91"/>
-      <text x="126" y="576" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Lichen</text>
-      <text x="126" y="591" fill="#B2BDB5" font-family="monospace" font-size="11.75">#B7CB91</text></g>
-    <g aria-label="Fern #A6CD82"><rect x="240" y="527" width="108" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#A6CD82"/>
-      <text x="240" y="576" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Fern</text>
-      <text x="240" y="591" fill="#B2BDB5" font-family="monospace" font-size="11.75">#A6CD82</text></g>
+    <g aria-label="Lichen #B7CB91"><rect x="97.5" y="527" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#B7CB91"/>
+      <text x="97.5" y="576" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Lichen</text>
+      <text x="97.5" y="591" fill="#B2BDB5" font-family="monospace" font-size="11.75">#B7CB91</text></g>
+    <g aria-label="Deep Lichen #97BF64"><rect x="183" y="527" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#97BF64"/>
+      <text x="183" y="576" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Deep Lichen</text>
+      <text x="183" y="591" fill="#B2BDB5" font-family="monospace" font-size="11.75">#97BF64</text></g>
+    <g aria-label="Fern #A6CD82"><rect x="268.5" y="527" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#A6CD82"/>
+      <text x="268.5" y="576" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Fern</text>
+      <text x="268.5" y="591" fill="#B2BDB5" font-family="monospace" font-size="11.75">#A6CD82</text></g>
   </g>
   <path d="M12 606H348" stroke="#35493E"/>
   <g aria-label="Pacific Dusk">
     <svg x="11" y="621" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#B7BDE3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a7 7 0 0 1 14 0M2 13h20M5 17h14m-11 4h8M12 2v1M3 5l1 1m17-1-1 1"/></svg>
     <text x="38" y="637" fill="#B7BDE3" font-size="16" font-weight="bold">Pacific Dusk</text>
-    <text x="348" y="636" text-anchor="end" fill="#B2BDB5" font-size="12">Calls and types</text>
+    <text x="348" y="636" text-anchor="end" fill="#B2BDB5" font-size="12">Fields and types</text>
     <g aria-label="Cyan #8CC5CC"><rect x="12" y="653" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#8CC5CC"/>
       <text x="12" y="702" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Cyan</text>
       <text x="12" y="717" fill="#B2BDB5" font-family="monospace" font-size="11.75">#8CC5CC</text></g>
@@ -95,12 +104,15 @@
     <g aria-label="Deep Blue #6FA3DC"><rect x="268.5" y="653" width="79.5" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#6FA3DC"/>
       <text x="268.5" y="702" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Deep Blue</text>
       <text x="268.5" y="717" fill="#B2BDB5" font-family="monospace" font-size="11.75">#6FA3DC</text></g>
-    <g aria-label="Periwinkle #B7BDE3"><rect x="12" y="730" width="165" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#B7BDE3"/>
+    <g aria-label="Periwinkle #B7BDE3"><rect x="12" y="730" width="96" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#B7BDE3"/>
       <text x="12" y="779" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Periwinkle</text>
       <text x="12" y="794" fill="#B2BDB5" font-family="monospace" font-size="11.75">#B7BDE3</text></g>
-    <g aria-label="Deep Periwinkle #A4A5EB"><rect x="183" y="730" width="165" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#A4A5EB"/>
-      <text x="183" y="779" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Deep Periwinkle</text>
-      <text x="183" y="794" fill="#B2BDB5" font-family="monospace" font-size="11.75">#A4A5EB</text></g>
+    <g aria-label="Deep Periwinkle #A4A5EB"><rect x="114" y="730" width="128" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#A4A5EB"/>
+      <text x="114" y="779" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Deep Periwinkle</text>
+      <text x="114" y="794" fill="#B2BDB5" font-family="monospace" font-size="11.75">#A4A5EB</text></g>
+    <g aria-label="Cool Violet #A491C8"><rect x="248" y="730" width="100" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#A491C8"/>
+      <text x="248" y="779" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Cool Violet</text>
+      <text x="248" y="794" fill="#B2BDB5" font-family="monospace" font-size="11.75">#A491C8</text></g>
     <g aria-label="Slate #8EA3BB"><rect x="12" y="807" width="108" height="33" rx="3.5" stroke="#6B8575" stroke-opacity=".55" fill="#8EA3BB"/>
       <text x="12" y="856" fill="#EEF1EE" font-size="12.6" font-weight="bold" letter-spacing="-.28">Slate</text>
       <text x="12" y="871" fill="#B2BDB5" font-family="monospace" font-size="11.75">#8EA3BB</text></g>

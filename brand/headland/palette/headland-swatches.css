@@ -16,8 +16,11 @@
   --headland-color-snow: #EEF1EE;
   --headland-color-teal: #8FB9A8;
   --headland-color-deep-teal: #52B096;
+  --headland-color-green: #6AB774;
+  --headland-color-deep-green: #14B05C;
   --headland-color-sage: #ACC8B7;
   --headland-color-lichen: #B7CB91;
+  --headland-color-deep-lichen: #97BF64;
   --headland-color-fern: #A6CD82;
   --headland-color-cyan: #8CC5CC;
   --headland-color-deep-cyan: #44B9CC;
@@ -25,6 +28,7 @@
   --headland-color-deep-blue: #6FA3DC;
   --headland-color-periwinkle: #B7BDE3;
   --headland-color-deep-periwinkle: #A4A5EB;
+  --headland-color-cool-violet: #A491C8;
   --headland-color-slate: #8EA3BB;
   --headland-color-lavender: #C4B2D9;
   --headland-color-twilight: #394574;

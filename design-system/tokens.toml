@@ -1,6 +1,8 @@
 required_roles = ["surface", "surface.raised", "surface.selected", "border", "text", "text.strong", "text.muted", "text.inverse", "accent", "accent.secondary", "focus", "status.success", "status.warning", "status.error", "status.info", "status.attention", "status.idle", "status.off", "syntax.comment", "syntax.keyword", "syntax.function", "syntax.string", "syntax.type", "syntax.number", "syntax.constant", "syntax.operator", "syntax.special", "syntax.variable"]
 
 [roles]
+"syntax.primitive" = "@syntax.type"
+"syntax.parameter" = "@syntax.variable"
 "comment.prose" = "@text.muted"
 "comment.delimiter" = "@text.subtle"
 "comment.heading" = "@syntax.section"

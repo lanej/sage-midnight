@@ -76,17 +76,17 @@ local theme = {
 ["bg"] = "#17231E",
 },
 ["Comment"] = {
-["fg"] = "#9CAB9F",
+["fg"] = "#909F95",
 ["italic"] = false,
 },
 ["Constant"] = {
-["fg"] = "#6FA3DC",
+["fg"] = "#A491C8",
 },
 ["String"] = {
-["fg"] = "#B7CB91",
+["fg"] = "#97BF64",
 },
 ["Character"] = {
-["fg"] = "#B7CB91",
+["fg"] = "#97BF64",
 },
 ["Number"] = {
 ["fg"] = "#52B096",
@@ -101,13 +101,13 @@ local theme = {
 ["fg"] = "#D7DFD9",
 },
 ["Function"] = {
-["fg"] = "#8CC5CC",
+["fg"] = "#6AB774",
 },
 ["Statement"] = {
 ["fg"] = "#ACC8B7",
 },
 ["Conditional"] = {
-["fg"] = "#ACC8B7",
+["fg"] = "#95B5D3",
 },
 ["DotfilesSyntaxBranch"] = {
 ["fg"] = "#95B5D3",
@@ -115,12 +115,12 @@ local theme = {
 ["italic"] = false,
 },
 ["DotfilesSyntaxAbort"] = {
-["fg"] = "#F18C96",
+["fg"] = "#D89DAE",
 ["bold"] = false,
 ["italic"] = false,
 },
 ["Repeat"] = {
-["fg"] = "#ACC8B7",
+["fg"] = "#95B5D3",
 },
 ["Label"] = {
 ["fg"] = "#ACC8B7",
@@ -152,7 +152,7 @@ local theme = {
 ["fg"] = "#ACC8B7",
 },
 ["Macro"] = {
-["fg"] = "#8CC5CC",
+["fg"] = "#6AB774",
 },
 ["PreCondit"] = {
 ["fg"] = "#ACC8B7",
@@ -181,17 +181,17 @@ local theme = {
 ["italic"] = false,
 },
 ["DotfilesSyntaxAnnotation"] = {
-["fg"] = "#8CC5CC",
+["fg"] = "#6AB774",
 ["bold"] = false,
 ["italic"] = false,
 },
 ["DotfilesSyntaxLifetime"] = {
-["fg"] = "#B7BDE3",
+["fg"] = "#8EA3BB",
 ["bold"] = false,
-["italic"] = false,
+["italic"] = true,
 },
 ["DotfilesSyntaxSymbol"] = {
-["fg"] = "#B7CB91",
+["fg"] = "#97BF64",
 ["bold"] = false,
 ["italic"] = false,
 },
@@ -214,13 +214,13 @@ local theme = {
 ["link"] = "DotfilesSyntaxAnnotation",
 },
 ["DotfilesPythonTrue"] = {
-["fg"] = "#95B5D3",
+["fg"] = "#C4B2D9",
 },
 ["DotfilesPythonFalse"] = {
 ["fg"] = "#C4B2D9",
 },
 ["DotfilesPythonNull"] = {
-["fg"] = "#B2BDB5",
+["fg"] = "#8FB9A8",
 },
 ["DotfilesPythonBuiltinType"] = {
 ["link"] = "Type",
@@ -283,16 +283,16 @@ local theme = {
 ["link"] = "Type",
 },
 ["typescriptObjectLabel"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["typescriptStringProperty"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["typescriptNull"] = {
-["fg"] = "#B2BDB5",
+["fg"] = "#8FB9A8",
 },
 ["DotfilesTypescriptTrue"] = {
-["fg"] = "#95B5D3",
+["fg"] = "#C4B2D9",
 },
 ["DotfilesTypescriptCall"] = {
 ["link"] = "Function",
@@ -310,7 +310,7 @@ local theme = {
 ["fg"] = "#D7DFD9",
 },
 ["SpecialComment"] = {
-["fg"] = "#9CAB9F",
+["fg"] = "#909F95",
 },
 ["Debug"] = {
 ["fg"] = "#D7DFD9",
@@ -644,14 +644,20 @@ local theme = {
 ["@lsp.type.constant"] = {
 ["link"] = "Constant",
 },
+["@constant.builtin.typescript"] = {
+["fg"] = "#8FB9A8",
+},
+["@constant.builtin.tsx"] = {
+["fg"] = "#8FB9A8",
+},
 ["@constant.null"] = {
-["fg"] = "#B2BDB5",
+["fg"] = "#8FB9A8",
 },
 ["DotfilesLuaNil"] = {
-["fg"] = "#B2BDB5",
+["fg"] = "#8FB9A8",
 },
 ["@boolean.true"] = {
-["fg"] = "#95B5D3",
+["fg"] = "#C4B2D9",
 },
 ["@boolean.false"] = {
 ["fg"] = "#C4B2D9",
@@ -663,43 +669,43 @@ local theme = {
 ["link"] = "Constant",
 },
 ["@property.json"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@property.toml"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@property.yaml"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@label.yaml"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["jsonKeyword"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["jsonQuote"] = {
 ["link"] = "String",
 },
 ["jsonNull"] = {
-["fg"] = "#B2BDB5",
+["fg"] = "#8FB9A8",
 },
 ["jsonEscape"] = {
 ["link"] = "SpecialChar",
 },
 ["DotfilesJsonTrue"] = {
-["fg"] = "#95B5D3",
+["fg"] = "#C4B2D9",
 },
 ["DotfilesJsonFalse"] = {
 ["fg"] = "#C4B2D9",
 },
 ["tomlKey"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["tomlKeyDq"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["tomlKeySq"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["tomlTable"] = {
 ["fg"] = "#ACC8B7",
@@ -711,13 +717,13 @@ local theme = {
 ["link"] = "Delimiter",
 },
 ["DotfilesTomlTrue"] = {
-["fg"] = "#95B5D3",
+["fg"] = "#C4B2D9",
 },
 ["yamlMappingKey"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["DotfilesYamlQuotedKey"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["yamlPlainScalar"] = {
 ["link"] = "String",
@@ -729,7 +735,7 @@ local theme = {
 ["fg"] = "#C4B2D9",
 },
 ["DotfilesYamlTrue"] = {
-["fg"] = "#95B5D3",
+["fg"] = "#C4B2D9",
 },
 ["DotfilesYamlFlowTrue"] = {
 ["link"] = "DotfilesYamlTrue",
@@ -741,13 +747,13 @@ local theme = {
 ["link"] = "yamlNull",
 },
 ["yamlNull"] = {
-["fg"] = "#B2BDB5",
+["fg"] = "#8FB9A8",
 },
 ["yamlAnchor"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["yamlAlias"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["DotfilesYamlReferenceMarker"] = {
 ["link"] = "Delimiter",
@@ -777,58 +783,61 @@ local theme = {
 ["fg"] = "#ACC8B7",
 },
 ["@property.lua"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@variable.member"] = {
-["link"] = "Identifier",
+["fg"] = "#8CC5CC",
+},
+["@property"] = {
+["fg"] = "#8CC5CC",
 },
 ["@variable.member.rust"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@property.go"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@variable.member.go"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@variable.member.javascript"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@variable.member.tsx"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@lsp.type.property.rust"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@variable.member.typescript"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@variable.member.vim"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@variable.member.ruby"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["rubyInstanceVariable"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["rubyClassVariable"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["rubyClassName"] = {
 ["link"] = "Type",
 },
 ["@variable.bash"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["DotfilesShellReference"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["zshTypes"] = {
 ["link"] = "Keyword",
 },
 ["zshVariableDef"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["zshFunction"] = {
 ["link"] = "Function",
@@ -840,10 +849,10 @@ local theme = {
 ["link"] = "Operator",
 },
 ["shDerefSimple"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["shDerefVar"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["shCmdSubRegion"] = {
 ["link"] = "Delimiter",
@@ -855,10 +864,13 @@ local theme = {
 ["fg"] = "#ACC8B7",
 },
 ["@variable.parameter"] = {
-["link"] = "Identifier",
+["fg"] = "#B2BDB5",
 },
 ["@function"] = {
 ["link"] = "Function",
+},
+["@function.call.imported"] = {
+["fg"] = "#14B05C",
 },
 ["@function.call"] = {
 ["link"] = "Function",
@@ -906,7 +918,13 @@ local theme = {
 ["link"] = "Operator",
 },
 ["@keyword.return"] = {
-["link"] = "Keyword",
+["link"] = "DotfilesSyntaxExit",
+},
+["@keyword.throw"] = {
+["link"] = "DotfilesSyntaxAbort",
+},
+["@keyword.raise"] = {
+["link"] = "DotfilesSyntaxAbort",
 },
 ["@keyword.exit"] = {
 ["link"] = "DotfilesSyntaxExit",
@@ -933,7 +951,7 @@ local theme = {
 ["link"] = "Type",
 },
 ["@type.builtin"] = {
-["link"] = "Type",
+["fg"] = "#A4A5EB",
 },
 ["@type.definition"] = {
 ["link"] = "Typedef",
@@ -963,7 +981,7 @@ local theme = {
 ["fg"] = "#8EA3BB",
 },
 ["DotfilesImportedFunction"] = {
-["fg"] = "#44B9CC",
+["fg"] = "#14B05C",
 },
 ["DotfilesImportAlias"] = {
 ["italic"] = true,
@@ -987,10 +1005,10 @@ local theme = {
 ["link"] = "DotfilesSyntaxInterpolation",
 },
 ["@variable.reference"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@punctuation.reference"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@tag"] = {
 ["link"] = "Keyword",
@@ -1245,10 +1263,10 @@ local theme = {
 ["link"] = "@variable",
 },
 ["DotfilesSyntaxMember"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["DotfilesSyntaxVariant"] = {
-["fg"] = "#A4A5EB",
+["fg"] = "#C4B2D9",
 },
 ["@lsp.type.property"] = {
 ["link"] = "@variable.member",
@@ -1257,19 +1275,19 @@ local theme = {
 ["link"] = "Constant",
 },
 ["@lsp.type.property.go"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@lsp.type.property.typescript"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@lsp.type.property.typescriptreact"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@lsp.type.property.javascript"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@lsp.type.property.javascriptreact"] = {
-["fg"] = "#8FB9A8",
+["fg"] = "#8CC5CC",
 },
 ["@lsp.type.enumMember"] = {
 ["link"] = "DotfilesSyntaxVariant",
@@ -1332,7 +1350,7 @@ local theme = {
 ["link"] = "@type",
 },
 ["@lsp.type.builtinType.rust"] = {
-["link"] = "@type",
+["link"] = "@type.builtin",
 },
 ["@lsp.type.selfTypeKeyword.rust"] = {
 ["link"] = "@type",
@@ -1398,10 +1416,10 @@ local theme = {
 ["link"] = "@variable",
 },
 ["@lsp.typemod.generic.attribute.rust"] = {
-["fg"] = "#8CC5CC",
+["fg"] = "#6AB774",
 },
 ["@lsp.typemod.namespace.attribute.rust"] = {
-["fg"] = "#8CC5CC",
+["fg"] = "#6AB774",
 },
 ["@lsp.type.unresolvedReference.rust"] = {
 ["link"] = "@variable",
@@ -1771,10 +1789,10 @@ local theme = {
 ["fg"] = "#B7BDE3",
 },
 ["@comment.reference"] = {
-["fg"] = "#8CC5CC",
+["fg"] = "#6AB774",
 },
 ["@comment.tag"] = {
-["fg"] = "#8CC5CC",
+["fg"] = "#6AB774",
 },
 ["@comment.example"] = {
 ["fg"] = "#B7CB91",
@@ -1785,6 +1803,7 @@ local theme = {
 },
 ["ansi"] = {"#17231E", "#F18C96", "#A6CD82", "#E8C88B", "#95B5D3", "#C4B2D9", "#8CC5CC", "#D7DFD9", "#9CAB9F", "#F18C96", "#A6CD82", "#E8C88B", "#95B5D3", "#C4B2D9", "#8FB9A8", "#EEF1EE"},
 ["roles"] = {
+["markup.code"] = "#B7CB91",
 ["surface"] = "#0D1513",
 ["surface.raised"] = "#17231E",
 ["surface.selected"] = "#26352D",
@@ -1818,36 +1837,38 @@ local theme = {
 ["status.info"] = "#8CC5CC",
 ["status.attention"] = "#DDA783",
 ["status.idle"] = "#A3B1A7",
-["syntax.comment"] = "#9CAB9F",
+["syntax.comment"] = "#909F95",
 ["comment.prose"] = "#B2BDB5",
 ["comment.issue"] = "#D89DAE",
 ["syntax.keyword"] = "#ACC8B7",
 ["syntax.exit"] = "#DDA783",
 ["syntax.branch"] = "#95B5D3",
-["syntax.abort"] = "#F18C96",
-["syntax.function"] = "#8CC5CC",
-["syntax.function.imported"] = "#44B9CC",
+["syntax.abort"] = "#D89DAE",
+["syntax.function"] = "#6AB774",
+["syntax.function.imported"] = "#14B05C",
 ["syntax.module"] = "#8EA3BB",
-["syntax.string"] = "#B7CB91",
+["syntax.string"] = "#97BF64",
+["syntax.primitive"] = "#A4A5EB",
+["syntax.parameter"] = "#B2BDB5",
 ["syntax.type"] = "#B7BDE3",
-["syntax.variant"] = "#A4A5EB",
+["syntax.variant"] = "#C4B2D9",
 ["syntax.number"] = "#52B096",
-["syntax.boolean.true"] = "#95B5D3",
+["syntax.boolean.true"] = "#C4B2D9",
 ["syntax.boolean.false"] = "#C4B2D9",
-["syntax.null"] = "#B2BDB5",
-["syntax.constant"] = "#6FA3DC",
+["syntax.null"] = "#8FB9A8",
+["syntax.constant"] = "#A491C8",
 ["syntax.operator"] = "#D7DFD9",
 ["syntax.special"] = "#D7DFD9",
 ["syntax.escape"] = "#E8C88B",
 ["syntax.interpolation"] = "#E8C88B",
-["syntax.annotation"] = "#8CC5CC",
-["syntax.lifetime"] = "#B7BDE3",
-["syntax.symbol"] = "#B7CB91",
+["syntax.annotation"] = "#6AB774",
+["syntax.lifetime"] = "#8EA3BB",
+["syntax.symbol"] = "#97BF64",
 ["syntax.variable"] = "#D7DFD9",
-["syntax.member"] = "#8FB9A8",
+["syntax.member"] = "#8CC5CC",
 ["syntax.receiver"] = "#ACC8B7",
 ["syntax.section"] = "#ACC8B7",
-["syntax.variable.reference"] = "#8FB9A8",
+["syntax.variable.reference"] = "#8CC5CC",
 ["text.subtle"] = "#909F95",
 ["diff.add"] = "#A6CD82",
 ["diff.add.emph.bg"] = "#2C3A29",
@@ -1903,12 +1924,11 @@ local theme = {
 ["comment.delimiter"] = "#909F95",
 ["comment.heading"] = "#ACC8B7",
 ["comment.action"] = "#E8C88B",
-["comment.note"] = "#8CC5CC",
+["comment.note"] = "#6AB774",
 ["comment.parameter"] = "#D7DFD9",
 ["comment.type"] = "#B7BDE3",
-["comment.reference"] = "#8CC5CC",
-["comment.tag"] = "#8CC5CC",
-["markup.code"] = "#B7CB91",
+["comment.reference"] = "#6AB774",
+["comment.tag"] = "#6AB774",
 ["comment.example"] = "#B7CB91",
 ["diff.add.bg"] = "#253225",
 ["diff.change.bg"] = "#303226",

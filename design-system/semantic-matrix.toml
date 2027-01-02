@@ -6,7 +6,7 @@ version = 1
 id = "identity"
 title = "Symbol identity"
 description = "Nominal shapes, alternatives, callables, bindings and their members"
-roles = ["syntax.type", "syntax.variant", "syntax.lifetime", "syntax.function",
+roles = ["syntax.primitive", "syntax.parameter", "syntax.type", "syntax.variant", "syntax.lifetime", "syntax.function",
          "syntax.function.imported", "syntax.module", "syntax.annotation", "syntax.variable", "syntax.member",
          "syntax.variable.reference", "syntax.receiver", "syntax.constant",
          "syntax.symbol"]
@@ -14,7 +14,7 @@ roles = ["syntax.type", "syntax.variant", "syntax.lifetime", "syntax.function",
 [[axes]]
 id = "value"
 title = "Literal values"
-description = "Truth polarity, absence, text and numeric values"
+description = "Boolean values, absence, text and numeric values"
 roles = ["syntax.boolean.true", "syntax.boolean.false", "syntax.null",
          "syntax.string", "syntax.number"]
 
@@ -62,9 +62,8 @@ axis = "identity"
 kind = "refinement"
 from = "syntax.type"
 to = "syntax.variant"
-family = "periwinkle"
-minimum_oklab = 0.060
-max_hue_delta_degrees = 12
+minimum_oklab = 0.020
+maximum_oklab = 0.060
 
 [[relations]]
 id = "function-to-import"
@@ -72,8 +71,9 @@ axis = "identity"
 kind = "refinement"
 from = "syntax.function"
 to = "syntax.function.imported"
-family = "cyan"
-minimum_oklab = 0.060
+family = "green"
+minimum_oklab = 0.030
+maximum_oklab = 0.080
 max_hue_delta_degrees = 12
 
 [[relations]]
@@ -111,10 +111,10 @@ minimum_oklab = 0.060
 [[relations]]
 id = "true-vs-false"
 axis = "value"
-kind = "opposition"
+kind = "alias"
 from = "syntax.boolean.true"
 to = "syntax.boolean.false"
-minimum_oklab = 0.060
+reason = "Spelling distinguishes polarity. Both literals denote discrete values."
 forbidden_aliases = ["status.success", "status.error"]
 
 [[relations]]
@@ -164,6 +164,7 @@ kind = "effect"
 from = "syntax.keyword"
 to = "syntax.branch"
 minimum_oklab = 0.060
+maximum_oklab = 0.120
 
 [[relations]]
 id = "callable-to-abort"
@@ -174,12 +175,12 @@ to = "syntax.abort"
 minimum_oklab = 0.060
 
 [[relations]]
-id = "abort-severity-ink"
+id = "abort-vs-branch"
 axis = "flow"
-reason = "Termination borrows severity ink without asserting an observed failure."
-kind = "alias"
+kind = "distinction"
 from = "syntax.abort"
-to = "status.error"
+to = "syntax.branch"
+minimum_oklab = 0.060
 
 [[relations]]
 id = "binding-to-field"
@@ -188,6 +189,7 @@ kind = "refinement"
 from = "syntax.variable"
 to = "syntax.member"
 minimum_oklab = 0.060
+maximum_oklab = 0.160
 
 [[relations]]
 id = "callable-to-annotation"
@@ -240,10 +242,11 @@ minimum_oklab = 0.060
 [[relations]]
 id = "type-to-lifetime"
 axis = "identity"
-kind = "alias"
+kind = "refinement"
 from = "syntax.type"
 to = "syntax.lifetime"
-reason = "Lifetime punctuation carries the distinction within a type signature."
+minimum_oklab = 0.060
+maximum_oklab = 0.120
 
 [[relations]]
 id = "member-to-variable-reference"
@@ -288,10 +291,10 @@ reason = "Section headers provide structure in data files."
 [[relations]]
 id = "branch-to-boolean-true"
 axis = "flow"
-kind = "alias"
+kind = "distinction"
 from = "syntax.branch"
 to = "syntax.boolean.true"
-reason = "Branch and true share blue. The token and its position convey which is present."
+minimum_oklab = 0.060
 
 [[relations]]
 id = "variable-vs-receiver"
@@ -307,7 +310,7 @@ axis = "identity"
 kind = "distinction"
 from = "syntax.variable"
 to = "syntax.function"
-minimum_oklab = 0.060
+minimum_oklab = 0.100
 
 [[relations]]
 id = "type-vs-function"
@@ -324,6 +327,7 @@ kind = "distinction"
 from = "syntax.exit"
 to = "syntax.abort"
 minimum_oklab = 0.060
+maximum_oklab = 0.120
 
 [[relations]]
 id = "exit-vs-branch"
@@ -331,7 +335,7 @@ axis = "flow"
 kind = "distinction"
 from = "syntax.exit"
 to = "syntax.branch"
-minimum_oklab = 0.060
+minimum_oklab = 0.100
 
 [[relations]]
 id = "constant-vs-boolean-true"
@@ -347,17 +351,180 @@ axis = "value"
 kind = "distinction"
 from = "syntax.string"
 to = "syntax.interpolation"
+minimum_oklab = 0.100
+
+[[relations]]
+id = "type-to-primitive"
+axis = "identity"
+kind = "refinement"
+from = "syntax.type"
+to = "syntax.primitive"
+minimum_oklab = 0.040
+maximum_oklab = 0.090
+family = "periwinkle"
+max_hue_delta_degrees = 12
+
+[[relations]]
+id = "primitive-to-lifetime"
+axis = "identity"
+kind = "refinement"
+from = "syntax.primitive"
+to = "syntax.lifetime"
+minimum_oklab = 0.060
+maximum_oklab = 0.120
+
+[[relations]]
+id = "variable-to-type"
+axis = "identity"
+kind = "distinction"
+from = "syntax.variable"
+to = "syntax.type"
+minimum_oklab = 0.100
+
+[[relations]]
+id = "variable-to-parameter"
+axis = "identity"
+kind = "refinement"
+from = "syntax.variable"
+to = "syntax.parameter"
+minimum_oklab = 0.060
+maximum_oklab = 0.160
+
+[[relations]]
+id = "field-to-parameter"
+axis = "identity"
+kind = "refinement"
+from = "syntax.member"
+to = "syntax.parameter"
+minimum_oklab = 0.040
+maximum_oklab = 0.100
+
+[[relations]]
+id = "null-to-variable"
+axis = "identity"
+kind = "distinction"
+from = "syntax.null"
+to = "syntax.variable"
+minimum_oklab = 0.080
+
+[[relations]]
+id = "variant-to-boolean"
+axis = "identity"
+kind = "alias"
+from = "syntax.variant"
+to = "syntax.boolean.true"
+reason = "Enum variants and Boolean literals identify discrete values."
+
+[[relations]]
+id = "module-to-lifetime"
+axis = "identity"
+kind = "alias"
+from = "syntax.module"
+to = "syntax.lifetime"
+reason = "Slate marks a qualifier. Rust lifetime punctuation and italics identify the borrow scope."
+
+[[relations]]
+id = "true-to-string"
+axis = "value"
+kind = "distinction"
+from = "syntax.boolean.true"
+to = "syntax.string"
 minimum_oklab = 0.060
 
-# These independent syntax-cases.toml examples use one role across contexts.
+[[relations]]
+id = "true-to-primitive"
+axis = "value"
+kind = "refinement"
+from = "syntax.boolean.true"
+to = "syntax.primitive"
+minimum_oklab = 0.000
+maximum_oklab = 0.080
+
+[[relations]]
+id = "branch-to-boolean-false"
+axis = "flow"
+kind = "distinction"
+from = "syntax.branch"
+to = "syntax.boolean.false"
+minimum_oklab = 0.060
+
+[[relations]]
+id = "false-to-string"
+axis = "value"
+kind = "distinction"
+from = "syntax.boolean.false"
+to = "syntax.string"
+minimum_oklab = 0.060
+
+[[relations]]
+id = "false-to-primitive"
+axis = "value"
+kind = "refinement"
+from = "syntax.boolean.false"
+to = "syntax.primitive"
+minimum_oklab = 0.000
+maximum_oklab = 0.080
+
+[[relations]]
+id = "comment-vs-member"
+axis = "context"
+kind = "distinction"
+from = "syntax.comment"
+to = "syntax.member"
+minimum_oklab = 0.100
+
+[[relations]]
+id = "comment-vs-parameter"
+axis = "context"
+kind = "distinction"
+from = "syntax.comment"
+to = "syntax.parameter"
+minimum_oklab = 0.100
+
+[[relations]]
+id = "comment-vs-variable"
+axis = "context"
+kind = "distinction"
+from = "syntax.comment"
+to = "syntax.variable"
+minimum_oklab = 0.100
+
+[[relations]]
+id = "comment-vs-constant"
+axis = "context"
+kind = "distinction"
+from = "syntax.comment"
+to = "syntax.constant"
+minimum_oklab = 0.100
+
+[[relations]]
+id = "comment-vs-function"
+axis = "context"
+kind = "distinction"
+from = "syntax.comment"
+to = "syntax.function"
+minimum_oklab = 0.100
+
+[[relations]]
+id = "comment-vs-function-imported"
+axis = "context"
+kind = "distinction"
+from = "syntax.comment"
+to = "syntax.function.imported"
+minimum_oklab = 0.100
+
+# These examples use one role across contexts.
 # A usage distinction can still be exposed by navigation or semantic metadata.
 [shared_treatments]
-"syntax.variable" = ["parameter-binding", "local-binding", "rust-go-parameter-binding",
+"syntax.parameter" = ["parameter-binding", "rust-go-parameter-binding", "parameter-read"]
+"syntax.member" = ["field-definition", "initializer-key", "field-read"]
+"syntax.variable" = ["local-binding",
                      "rust-go-local-binding", "binding-read", "binding-write"]
 "syntax.function" = ["callable-declaration", "callable-reference", "method-call"]
-"syntax.exit" = ["return-exit", "raise-exit", "throw-exit"]
-"syntax.keyword" = ["loop-keyword", "handler-keyword", "await-keyword", "yield-keyword",
-                    "break-keyword", "continue-keyword"]
+"syntax.exit" = ["return-exit"]
+"syntax.abort" = ["raise-exit", "throw-exit", "panic-exit"]
+"syntax.keyword" = ["handler-keyword", "await-keyword", "yield-keyword"]
+"syntax.branch" = ["loop-keyword", "break-keyword", "continue-keyword"]
 
 # These orderings describe adapter intent, not a claim that an LSP or
 # terminal renderer already implements them. Distinct channels retain meaning.
@@ -382,34 +549,36 @@ reason = "An error marker remains identifiable even when selected text uses inve
 # resolve to the same authored or generated palette color. A new role cannot
 # silently borrow an error or unrelated syntax family.
 [sage.role_slots]
+"syntax.primitive" = "periwinkle.variant"
+"syntax.parameter" = "null_gray"
 "syntax.type" = "periwinkle"
-"syntax.variant" = "periwinkle.variant"
-"syntax.lifetime" = "periwinkle"
-"syntax.function" = "cyan"
-"syntax.function.imported" = "cyan.variant"
+"syntax.variant" = "lavender"
+"syntax.lifetime" = "slate"
+"syntax.function" = "green"
+"syntax.function.imported" = "green.variant"
 "syntax.module" = "slate"
-"syntax.annotation" = "cyan"
+"syntax.annotation" = "green"
 "syntax.variable" = "text"
-"syntax.member" = "teal"
-"syntax.variable.reference" = "teal"
+"syntax.member" = "cyan"
+"syntax.variable.reference" = "cyan"
 "syntax.receiver" = "sage"
-"syntax.constant" = "blue.variant"
-"syntax.symbol" = "lichen"
-"syntax.boolean.true" = "blue"
+"syntax.constant" = "cool_violet"
+"syntax.symbol" = "lichen.variant"
+"syntax.boolean.true" = "lavender"
 "syntax.boolean.false" = "lavender"
-"syntax.null" = "null_gray"
-"syntax.string" = "lichen"
+"syntax.null" = "teal"
+"syntax.string" = "lichen.variant"
 "syntax.number" = "teal.variant"
 "syntax.keyword" = "sage"
 "syntax.exit" = "copper"
 "syntax.branch" = "blue"
-"syntax.abort" = "rose"
+"syntax.abort" = "dusty_rose"
 "syntax.operator" = "text"
 "syntax.special" = "text"
 "syntax.escape" = "amber"
 "syntax.interpolation" = "amber"
 "syntax.section" = "sage"
-"syntax.comment" = "comment"
+"syntax.comment" = "subtle"
 "status.success" = "success"
 "status.warning" = "amber"
 "status.error" = "rose"
@@ -435,5 +604,5 @@ reason = "An error marker remains identifiable even when selected text uses inve
 # Achromatic reading hierarchy; Sage neutrals retain a subtle green undertone.
 # This is a tonal/presentation row, not a replacement for the seven semantic axes.
 [sage.neutral_scale]
-roles = ["text.strong", "text", "syntax.null", "text.muted",
-         "syntax.comment", "text.subtle"]
+roles = ["text.strong", "text", "syntax.parameter", "text.muted",
+         "syntax.comment"]

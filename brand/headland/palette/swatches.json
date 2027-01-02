@@ -90,6 +90,16 @@
       "hex": "#52B096"
     },
     {
+      "name": "Green",
+      "key": "green",
+      "hex": "#6AB774"
+    },
+    {
+      "name": "Deep Green",
+      "key": "green.variant",
+      "hex": "#14B05C"
+    },
+    {
       "name": "Sage",
       "key": "sage",
       "hex": "#ACC8B7"
@@ -98,6 +108,11 @@
       "name": "Lichen",
       "key": "lichen",
       "hex": "#B7CB91"
+    },
+    {
+      "name": "Deep Lichen",
+      "key": "lichen.variant",
+      "hex": "#97BF64"
     },
     {
       "name": "Fern",
@@ -135,6 +150,11 @@
       "name": "Deep Periwinkle",
       "key": "periwinkle.variant",
       "hex": "#A4A5EB"
+    },
+    {
+      "name": "Cool Violet",
+      "key": "cool_violet",
+      "hex": "#A491C8"
     },
     {
       "name": "Slate",

@@ -22,18 +22,18 @@ highlight LineNr guifg=#909F95 ctermfg=247 guibg=NONE ctermbg=NONE gui=NONE cter
 highlight SignColumn guifg=#909F95 ctermfg=247 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
 highlight FoldColumn guifg=#909F95 ctermfg=247 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
 highlight Folded guifg=#A3B1A7 ctermfg=145 guibg=#17231E ctermbg=234 gui=NONE cterm=NONE
-highlight Comment guifg=#9CAB9F ctermfg=248 gui=NONE cterm=NONE
-highlight Constant guifg=#6FA3DC ctermfg=74 gui=NONE cterm=NONE
-highlight String guifg=#B7CB91 ctermfg=150 gui=NONE cterm=NONE
-highlight Character guifg=#B7CB91 ctermfg=150 gui=NONE cterm=NONE
+highlight Comment guifg=#909F95 ctermfg=247 gui=NONE cterm=NONE
+highlight Constant guifg=#A491C8 ctermfg=139 gui=NONE cterm=NONE
+highlight String guifg=#97BF64 ctermfg=143 gui=NONE cterm=NONE
+highlight Character guifg=#97BF64 ctermfg=143 gui=NONE cterm=NONE
 highlight Number guifg=#52B096 ctermfg=72 gui=NONE cterm=NONE
 highlight Boolean guifg=#C4B2D9 ctermfg=182 gui=NONE cterm=NONE
 highlight Float guifg=#52B096 ctermfg=72 gui=NONE cterm=NONE
 highlight Identifier guifg=#D7DFD9 ctermfg=253 gui=NONE cterm=NONE
-highlight Function guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
+highlight Function guifg=#6AB774 ctermfg=71 gui=NONE cterm=NONE
 highlight Statement guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
-highlight Conditional guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
-highlight Repeat guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
+highlight Conditional guifg=#95B5D3 ctermfg=110 gui=NONE cterm=NONE
+highlight Repeat guifg=#95B5D3 ctermfg=110 gui=NONE cterm=NONE
 highlight Label guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
 highlight Operator guifg=#D7DFD9 ctermfg=253 gui=NONE cterm=NONE
 highlight Keyword guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
@@ -42,7 +42,7 @@ highlight Exception guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
 highlight PreProc guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
 highlight Include guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
 highlight Define guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
-highlight Macro guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
+highlight Macro guifg=#6AB774 ctermfg=71 gui=NONE cterm=NONE
 highlight PreCondit guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
 highlight Type guifg=#B7BDE3 ctermfg=146 gui=NONE cterm=NONE
 highlight StorageClass guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
@@ -53,32 +53,32 @@ highlight SpecialChar guifg=#E8C88B ctermfg=186 gui=NONE cterm=NONE
 highlight! link pythonOperator Keyword
 highlight! link pythonEscape SpecialChar
 highlight pythonFStringDelimiter guifg=#E8C88B ctermfg=186 gui=NONE cterm=NONE
-highlight pythonDecorator guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
-highlight pythonDecoratorName guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
+highlight pythonDecorator guifg=#6AB774 ctermfg=71 gui=NONE cterm=NONE
+highlight pythonDecoratorName guifg=#6AB774 ctermfg=71 gui=NONE cterm=NONE
 highlight! link rustEscape SpecialChar
 highlight! link rustStringContinuation SpecialChar
-highlight rustLifetime guifg=#B7BDE3 ctermfg=146 gui=NONE cterm=NONE
+highlight rustLifetime guifg=#8EA3BB ctermfg=247 gui=italic cterm=italic
 highlight! link rustMacro Function
 highlight! link rustAttribute Special
 highlight! link rustDerive Special
 highlight! link rubyStringEscape SpecialChar
 highlight rubyInterpolationDelimiter guifg=#E8C88B ctermfg=186 gui=NONE cterm=NONE
-highlight rubySymbol guifg=#B7CB91 ctermfg=150 gui=NONE cterm=NONE
+highlight rubySymbol guifg=#97BF64 ctermfg=143 gui=NONE cterm=NONE
 highlight! link javaScriptSpecial SpecialChar
 highlight! link typescriptCall Identifier
 highlight! link typescriptSpecial SpecialChar
 highlight! link typescriptASCII SpecialChar
 highlight typescriptTemplateSB guifg=#E8C88B ctermfg=186 gui=NONE cterm=NONE
-highlight typescriptDecorator guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
+highlight typescriptDecorator guifg=#6AB774 ctermfg=71 gui=NONE cterm=NONE
 highlight! link typescriptTypeReference Type
-highlight typescriptObjectLabel guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
-highlight typescriptStringProperty guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
-highlight typescriptNull guifg=#B2BDB5 ctermfg=250 gui=NONE cterm=NONE
+highlight typescriptObjectLabel guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
+highlight typescriptStringProperty guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
+highlight typescriptNull guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
 highlight! link goSpecialString SpecialChar
 highlight! link goFormatSpecifier String
 highlight! link cFormat String
 highlight Delimiter guifg=#D7DFD9 ctermfg=253 gui=NONE cterm=NONE
-highlight SpecialComment guifg=#9CAB9F ctermfg=248 gui=NONE cterm=NONE
+highlight SpecialComment guifg=#909F95 ctermfg=247 gui=NONE cterm=NONE
 highlight Debug guifg=#D7DFD9 ctermfg=253 gui=NONE cterm=NONE
 highlight Todo guifg=#E8C88B ctermfg=186 guibg=#17231E ctermbg=234 gui=bold cterm=bold
 highlight Error guifg=#F18C96 ctermfg=210 gui=NONE cterm=NONE
@@ -116,33 +116,33 @@ highlight SpellBad guisp=#F18C96 gui=undercurl cterm=undercurl
 highlight SpellCap guisp=#E8C88B gui=undercurl cterm=undercurl
 highlight SpellLocal guisp=#E8C88B gui=undercurl cterm=undercurl
 highlight SpellRare guisp=#E8C88B gui=undercurl cterm=undercurl
-highlight jsonKeyword guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
+highlight jsonKeyword guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
 highlight! link jsonQuote String
-highlight jsonNull guifg=#B2BDB5 ctermfg=250 gui=NONE cterm=NONE
+highlight jsonNull guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
 highlight! link jsonEscape SpecialChar
-highlight tomlKey guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
-highlight tomlKeyDq guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
-highlight tomlKeySq guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
+highlight tomlKey guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
+highlight tomlKeyDq guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
+highlight tomlKeySq guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
 highlight tomlTable guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
 highlight tomlTableArray guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
-highlight yamlMappingKey guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
+highlight yamlMappingKey guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
 highlight! link yamlPlainScalar String
 highlight! link yamlBlockString String
 highlight yamlBool guifg=#C4B2D9 ctermfg=182 gui=NONE cterm=NONE
-highlight yamlNull guifg=#B2BDB5 ctermfg=250 gui=NONE cterm=NONE
-highlight yamlAnchor guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
-highlight yamlAlias guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
+highlight yamlNull guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
+highlight yamlAnchor guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
+highlight yamlAlias guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
 highlight pythonClassVar guifg=#ACC8B7 ctermfg=250 gui=NONE cterm=NONE
-highlight rubyInstanceVariable guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
-highlight rubyClassVariable guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
+highlight rubyInstanceVariable guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
+highlight rubyClassVariable guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
 highlight! link rubyClassName Type
 highlight! link zshTypes Keyword
-highlight zshVariableDef guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
+highlight zshVariableDef guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
 highlight! link zshFunction Function
 highlight! link zshKSHFunction Function
 highlight! link shTestOpr Operator
-highlight shDerefSimple guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
-highlight shDerefVar guifg=#8FB9A8 ctermfg=109 gui=NONE cterm=NONE
+highlight shDerefSimple guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
+highlight shDerefVar guifg=#8CC5CC ctermfg=116 gui=NONE cterm=NONE
 highlight! link shCmdSubRegion Delimiter
 highlight! link shArithRegion Delimiter
 highlight markdownH1 guifg=#ACC8B7 ctermfg=250 gui=bold cterm=bold

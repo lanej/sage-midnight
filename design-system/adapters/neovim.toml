@@ -104,7 +104,7 @@ fg = "@syntax.function"
 fg = "@syntax.keyword"
 
 [Conditional]
-fg = "@syntax.keyword"
+fg = "@syntax.branch"
 
 [DotfilesSyntaxBranch]
 fg = "@syntax.branch"
@@ -117,7 +117,7 @@ bold = false
 italic = false
 
 [Repeat]
-fg = "@syntax.keyword"
+fg = "@syntax.branch"
 
 [Label]
 fg = "@syntax.keyword"
@@ -187,7 +187,7 @@ italic = false
 [DotfilesSyntaxLifetime]
 fg = "@syntax.lifetime"
 bold = false
-italic = false
+italic = true
 
 [DotfilesSyntaxSymbol]
 fg = "@syntax.symbol"
@@ -646,6 +646,12 @@ link = "DotfilesSyntaxVariant"
 ["@lsp.type.constant"]
 link = "Constant"
 
+["@constant.builtin.typescript"]
+fg = "@syntax.null"
+
+["@constant.builtin.tsx"]
+fg = "@syntax.null"
+
 ["@constant.null"]
 fg = "@syntax.null"
 
@@ -785,9 +791,12 @@ fg = "@syntax.receiver"
 fg = "@syntax.member"
 
 ["@variable.member"]
-link = "Identifier"
+fg = "@syntax.member"
 
-# Keep the default neutral and opt languages into the member role explicitly.
+["@property"]
+fg = "@syntax.member"
+
+# Preserve language-specific overrides for hosts with their own defaults.
 ["@variable.member.rust"]
 fg = "@syntax.member"
 
@@ -862,10 +871,13 @@ link = "Delimiter"
 fg = "@syntax.section"
 
 ["@variable.parameter"]
-link = "Identifier"
+fg = "@syntax.parameter"
 
 ["@function"]
 link = "Function"
+
+["@function.call.imported"]
+fg = "@syntax.function.imported"
 
 ["@function.call"]
 link = "Function"
@@ -918,7 +930,13 @@ link = "Keyword"
 link = "Operator"
 
 ["@keyword.return"]
-link = "Keyword"
+link = "DotfilesSyntaxExit"
+
+["@keyword.throw"]
+link = "DotfilesSyntaxAbort"
+
+["@keyword.raise"]
+link = "DotfilesSyntaxAbort"
 
 ["@keyword.exit"]
 link = "DotfilesSyntaxExit"
@@ -945,7 +963,7 @@ link = "Operator"
 link = "Type"
 
 ["@type.builtin"]
-link = "Type"
+fg = "@syntax.primitive"
 
 ["@type.definition"]
 link = "Typedef"
@@ -1265,8 +1283,7 @@ link = "@variable"
 [DotfilesSyntaxMember]
 fg = "@syntax.member"
 
-# Enum variants are alternatives of a type: use the same periwinkle spectrum
-# but a distinct tint, independent of strings, literals and diagnostics.
+# Enum variants and Boolean literals share Lavender.
 [DotfilesSyntaxVariant]
 fg = "@syntax.variant"
 
@@ -1355,7 +1372,7 @@ link = "@type"
 link = "@type"
 
 ["@lsp.type.builtinType.rust"]
-link = "@type"
+link = "@type.builtin"
 
 ["@lsp.type.selfTypeKeyword.rust"]
 link = "@type"

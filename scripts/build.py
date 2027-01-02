@@ -8,6 +8,7 @@ from pathlib import Path
 
 from sage_core import compile_system, read
 from sage_native import render_native
+from syntax_review import review_exports
 from portable_formats import css_export, toml_export
 
 SOURCE = Path(__file__).resolve().parents[1] / "design-system"
@@ -24,7 +25,7 @@ def palette_preview(colors, glyphs):
     header_height, swatch_height, card_height = 40, 64, 105
 
     def columns(names):
-        return 3 if len(names) == 9 else 5 if len(names) == 5 else min(4, len(names))
+        return min(4, len(names))
 
     def rows(names):
         count = columns(names)
@@ -107,11 +108,11 @@ def mobile_palette_preview(colors, glyphs):
         entries = list(names.items())
         while entries:
             # Keep the Teal pair together and avoid a single orphan swatch.
-            count = 2 if len(entries) == 5 else min(4, len(entries))
+            count = 3 if len(entries) == 6 else min(4, len(entries))
             row, entries = entries[:count], entries[count:]
             widths = [(336 - 6 * (count - 1)) / count] * count
-            if [name for _, name in row] == ["Periwinkle", "Deep Periwinkle", "Slate", "Lavender"]:
-                widths = [76, 109, 63, 70]
+            if [name for _, name in row] == ["Periwinkle", "Deep Periwinkle", "Cool Violet"]:
+                widths = [96, 128, 100]
             x = 12
             for (key, name), width in zip(row, widths, strict=True):
                 color = palette[key]
@@ -151,6 +152,7 @@ def exports(source):
                "sage-midnight.css": css_export(system.colors),
                "palette.svg": palette_preview(system.colors, glyphs),
                "palette-mobile.svg": mobile_palette_preview(system.colors, glyphs)}
+    outputs.update(review_exports(source, system.colors))
     # The public profile uses portable Sage names; the legacy profile preserves
     # existing dotfiles identifiers and byte-for-byte native compatibility.
     for prefix, profile in (("native", "sage-midnight"), ("compat/dotfiles", "dotfiles")):

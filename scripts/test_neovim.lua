@@ -14,6 +14,20 @@ assert(color("Normal") == role("text"))
 assert(color("Comment") == role("syntax.comment"))
 assert(color("Function") == role("syntax.function"))
 assert(color("@function") == color("Function"))
+for group, semantic in pairs({
+  ["@function.call"] = "function", ["@function.method.call"] = "function",
+  ["@function.call.imported"] = "function.imported", ["DotfilesImportedFunction"] = "function.imported",
+  ["@variable.member"] = "member", ["@property"] = "member", ["Constant"] = "constant",
+  ["@type.builtin"] = "primitive", ["@lsp.type.builtinType.rust"] = "primitive",
+  ["@lsp.type.enumMember.rust"] = "variant", ["@constructor.rust"] = "variant",
+  ["@boolean.true"] = "boolean.true", ["@boolean.false"] = "boolean.false",
+  ["@lsp.type.parameter"] = "parameter", ["@lsp.type.property"] = "member",
+  ["@keyword.conditional"] = "branch", ["@keyword.return"] = "exit",
+  ["@function.macro.abort.rust"] = "abort", ["@constant.builtin.typescript"] = "null",
+}) do
+  assert(color(group) == role("syntax." .. semantic), group)
+end
+assert(vim.api.nvim_get_hl(0, { name = "@lsp.type.lifetime.rust", link = false }).italic)
 assert(vim.g.terminal_color_0 == export.ansi[1])
 vim.cmd.colorscheme("default")
 vim.cmd.colorscheme("sage-midnight")

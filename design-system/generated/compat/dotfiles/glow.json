@@ -53,7 +53,7 @@
     "color": "#D89DAE"
   },
   "hr": {
-    "color": "#9CAB9F",
+    "color": "#909F95",
     "format": "\n--------\n"
   },
   "item": {
@@ -103,7 +103,7 @@
         "background_color": "#F18C96"
       },
       "comment": {
-        "color": "#9CAB9F"
+        "color": "#909F95"
       },
       "comment_preproc": {
         "color": "#ACC8B7"
@@ -145,11 +145,11 @@
       },
       "name_constant": {},
       "name_decorator": {
-        "color": "#8CC5CC"
+        "color": "#6AB774"
       },
       "name_exception": {},
       "name_function": {
-        "color": "#8CC5CC"
+        "color": "#6AB774"
       },
       "name_other": {},
       "literal": {},
@@ -158,7 +158,7 @@
       },
       "literal_date": {},
       "literal_string": {
-        "color": "#B7CB91"
+        "color": "#97BF64"
       },
       "literal_string_escape": {
         "color": "#E8C88B"
